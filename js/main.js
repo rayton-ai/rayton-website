@@ -2,24 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Mobile Navigation Toggle
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-
-  if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      navToggle.classList.toggle('active');
-    });
-
-    // Close menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('active');
-      });
-    });
-  }
+  // Navbar + footer are injected and wired by js/site-chrome.js
 
   // Scroll Animation (Intersection Observer)
   const fadeEls = document.querySelectorAll('.fade-in');
@@ -64,14 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Active nav link based on current page
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    const href = link.getAttribute('href').split('/').pop();
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-      link.classList.add('active');
-    }
-  });
+  // Active nav link is set by js/site-chrome.js
 
   // Contact form handler — mailto fallback (or Google Forms if connected)
   const contactForm = document.getElementById('contactForm');

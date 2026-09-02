@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/media.css">
   
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/i18n.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -34,25 +36,9 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <nav class="navbar">
-    <div class="container">
-      <a href="../index.html" class="nav-logo">
-        <div>
-          <span class="logo-text">RAYTON</span>
-          <span class="logo-sub">Sensor Solutions</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="../index.html">LiDARs</a></li>
-        <li><a href="software.html">SOFTWARE</a></li>
-        <li><a href="applications.html">APPLICATIONS</a></li>
-        <li><a href="developer.html">DEVELOPER</a></li>
-        <li><a href="media.html" class="active">MEDIA</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="메뉴"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+  <!-- Navigation (injected by js/site-chrome.js) -->
+  <div id="site-header"></div>
+  <script src="../js/site-chrome.js"></script>
 
   <!-- Hero -->
   <section class="media-hero">
@@ -161,49 +147,10 @@
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo-text">RAYTON</div>
-          <span class="logo-sub">Sensor Solutions</span>
-          <p>Seyond LiDAR의 한국 총판사로서 다양한 산업군에 최적의 LiDAR 솔루션을 제공합니다.</p>
-        </div>
-        <div>
-          <h4>Products</h4>
-          <ul>
-            <li><a href="../index.html">LiDARs</a></li>
-            <li><a href="software.html">SIMPL ID</a></li>
-            <li><a href="software.html">SIMPL ITS</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="applications.html">Applications</a></li>
-            <li><a href="developer.html">Developer</a></li>
-            <li><a href="media.html">Media</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>Rayton Inc</li>
-            <li>620, Teheranro 501</li>
-            <li>Gangnam-gu, Seoul, Korea</li>
-            <li><a href="mailto:info@rayton.ai">info@rayton.ai</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Rayton Inc. All rights reserved.</span>
-        <span>Seyond LiDAR Korea</span>
-      </div>
-    </div>
-  </footer>
+  <!-- Footer (injected by js/site-chrome.js) -->
+  <div id="site-footer"></div>
 
   <script src="../js/main.js"></script>
-  <button class="back-to-top" aria-label="맨 위로">↑</button>
 
   <script>
     // ===== TAB SWITCHER =====

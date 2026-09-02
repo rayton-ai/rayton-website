@@ -19,27 +19,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/developer-thanks.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/i18n.js"></script>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-logo">
-        <div>
-          <span class="logo-text">RAYTON</span>
-          <span class="logo-sub">Sensor Solutions</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html">LiDARs</a></li>
-        <li><a href="pages/software.html">SOFTWARE</a></li>
-        <li><a href="pages/applications.html">APPLICATIONS</a></li>
-        <li><a href="pages/developer.html">DEVELOPER</a></li>
-        <li><a href="pages/news.html">NEWS</a></li>
-        <li><a href="pages/video.html">VIDEO</a></li>
-      </ul>
-    </div>
-  </nav>
+  <!-- Navigation (injected by js/site-chrome.js) -->
+  <div id="site-header"></div>
+  <script src="js/site-chrome.js"></script>
 
   <main class="thanks-wrap">
     <div class="thanks-card">
@@ -64,14 +51,8 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>&copy; 2026 Rayton Inc. All rights reserved.</span>
-        <span>Seyond LiDAR Korea</span>
-      </div>
-    </div>
-  </footer>
+  <!-- Footer (injected by js/site-chrome.js) -->
+  <div id="site-footer"></div>
 
   <script>
     // Parse ?file-url=... &file-title=... from the URL (Netlify Forms query string append)

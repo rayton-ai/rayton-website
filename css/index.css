@@ -34,6 +34,8 @@
   gap: 0.85rem;
 }
 .overview-card {
+  display: block;
+  color: inherit;
   background: var(--bg);
   border-radius: var(--radius);
   overflow: hidden;

@@ -17,6 +17,7 @@
       wcs_do();
     }
   </script>
+  
 
   <!-- Google Ads Tag -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18230065800"></script>
@@ -35,6 +36,26 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/index.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script>
+    // Redirect legacy in-page product anchors to the new product pages.
+    (function () {
+      var MAP = {
+        'falcon-k': 'products/falcon.html?v=k2',
+        'falcon-k-lite': 'products/falcon.html?v=lite',
+        'falcon-k2-ultra': 'products/falcon.html?v=ultra',
+        'robin-w': 'products/robin.html?v=w',
+        'robin-e1x-plus': 'products/robin.html?v=e1x',
+        'hummingbird-180': 'products/hummingbird.html?v=180',
+        'hummingbird-mini': 'products/hummingbird.html?v=mini',
+        'hummingbird-auto': 'products/hummingbird.html?v=hd1',
+        'hummingbird-robot': 'products/hummingbird.html?v=hd1r'
+      };
+      var h = (location.hash || '').replace('#', '');
+      if (MAP[h]) location.replace(MAP[h]);
+    })();
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -42,41 +63,9 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-logo">
-        <div>
-          <span class="logo-text">RAYTON</span>
-          <span class="logo-sub">Sensor Solutions</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">LiDARs</a></li>
-        <li><a href="pages/software.html">SOFTWARE</a></li>
-        <li><a href="pages/applications.html">APPLICATIONS</a></li>
-        <li><a href="pages/developer.html">DEVELOPER</a></li>
-        <li><a href="pages/media.html">MEDIA</a></li>
-        <li><a href="pages/faq.html">FAQ</a></li>
-      </ul>
-      <div class="lang-switcher">
-        <button class="lang-btn" id="lang-toggle">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span id="lang-current">KR</span>
-        </button>
-        <div class="lang-dropdown" id="lang-dropdown">
-          <button class="lang-option active" data-lang="kr">한국어</button>
-          <button class="lang-option" data-lang="en">English</button>
-        </div>
-      </div>
-      <button class="nav-toggle" aria-label="메뉴">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+  <!-- Navigation (injected by js/site-chrome.js) -->
+  <div id="site-header"></div>
+  <script src="js/site-chrome.js"></script>
 
   <!-- Product Overview Grid -->
   <section class="product-overview">
@@ -90,17 +79,17 @@
         <div class="category-zone">
           <p class="category-label" data-i18n="cat-industrial">산업안전 / 보안</p>
           <div class="overview-grid-3">
-            <div class="overview-card selected" id="falcon-card" data-target="falcon-k">
+            <a class="overview-card" href="products/falcon.html">
               <div class="overview-card-img">
                 <img src="https://cdn.imweb.me/thumbnail/20250320/2879a83dd8d27.png" alt="Falcon">
               </div>
               <div class="overview-card-body">
                 <h3>Falcon</h3>
                 <span>Ultra-long Range</span>
-                <p class="card-range" id="falcon-card-range">900m / 152ch</p>
+                <p class="card-range">900m / 152ch</p>
               </div>
-            </div>
-            <div class="overview-card" data-target="robin-e1x-plus">
+            </a>
+            <a class="overview-card" href="products/robin.html?v=e1x">
               <div class="overview-card-img">
                 <img src="https://cdn.imweb.me/thumbnail/20250320/210ad4ae58b66.png" alt="Robin E1X Plus">
               </div>
@@ -110,8 +99,8 @@
                 <p class="card-range">200m / 192ch</p>
                 <p class="card-price">₩8,560,000</p>
               </div>
-            </div>
-            <div class="overview-card" data-target="robin-w">
+            </a>
+            <a class="overview-card" href="products/robin.html?v=w">
               <div class="overview-card-img">
                 <img src="https://cdn.imweb.me/thumbnail/20250319/bf561b0d71753.png" alt="Robin W">
               </div>
@@ -121,23 +110,23 @@
                 <p class="card-range">150m / 192ch</p>
                 <p class="card-price">₩8,560,000</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
         <div class="category-zone">
           <p class="category-label" data-i18n="cat-robotics">로보틱스</p>
           <div class="overview-grid-3">
-            <div class="overview-card" data-target="hummingbird-robot" id="hb-card">
+            <a class="overview-card" href="products/hummingbird.html?v=hd1r">
               <div class="overview-card-img hb-circle">
-                <img id="hb-card-img" src="images/Hummingbird_Robotics.png" alt="Hummingbird HD1" style="object-fit:contain;padding:0.6rem;">
+                <img src="images/Hummingbird_Robotics.png" alt="Hummingbird HD1" style="object-fit:contain;padding:0.6rem;">
               </div>
               <div class="overview-card-body">
                 <h3>Hummingbird 140</h3>
-                <span id="hb-card-label">Robotics</span>
+                <span>Robotics</span>
                 <p class="card-range">50m / 192ch</p>
               </div>
-            </div>
-             <div class="overview-card" data-target="hummingbird-180">
+            </a>
+             <a class="overview-card" href="products/hummingbird.html?v=180">
               <div class="overview-card-img hb-circle">
                 <img src="images/Hummingbird_180.png" alt="Hummingbird 180" style="object-fit:contain;padding:2.0rem;">
               </div>
@@ -147,8 +136,8 @@
                 <p class="card-range">10m / 90ch</p>
                 <p class="card-price">출시 예정</p>
               </div>
-            </div>
-            <div class="overview-card" data-target="hummingbird-mini">
+            </a>
+            <a class="overview-card" href="products/hummingbird.html?v=mini">
               <div class="overview-card-img hb-circle">
                 <img src="images/Hummingbird_Mini.png" alt="Hummingbird Mini" style="object-fit:contain;padding:2.0rem;">
               </div>
@@ -158,1015 +147,17 @@
                 <p class="card-range">10m / 30ch</p>
                 <p class="card-price">출시 예정</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Falcon variant selector -->
-  <div id="falcon-sub-nav" class="falcon-sub-nav">
-    <div class="falcon-toggle">
-      <span class="falcon-toggle-indicator"></span>
-      <button class="falcon-ver-btn" data-ver="falcon-k2-ultra" data-range="900m">Ultra</button>
-      <button class="falcon-ver-btn active" data-ver="falcon-k" data-range="500m">K2</button>
-      <button class="falcon-ver-btn" data-ver="falcon-k-lite" data-range="500m">Lite</button>
-    </div>
-  </div>
-
-  <!-- Hummingbird variant selector -->
-  <div id="hb-sub-nav" class="hb-sub-nav hidden">
-    <div class="hb-version-toggle">
-      <span class="hb-toggle-indicator"></span>
-      <button class="hb-ver-btn active" data-ver="hummingbird-robot" data-img="images/Hummingbird_Robotics.png" data-label="Robotics">Robot</button>
-      <button class="hb-ver-btn" data-ver="hummingbird-auto" data-img="images/Hummingbird_Automotive.png" data-label="Automotive">Auto</button>
-    </div>
-  </div>
-
-  <!-- Product Detail Section -->
-  <section id="product-detail-section" style="padding-top:3rem;">
-    <div class="container">
-
-      <!-- Falcon K -->
-      <div id="falcon-k" class="product-detail active-product">
-        <div class="about-grid">
-          <div class="falcon-detail-img">
-            <img src="https://cdn.imweb.me/thumbnail/20250320/2879a83dd8d27.png" alt="Falcon K2" style="max-width:100%;height:auto;border-radius:16px;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">FALCON K2</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Ultra-long Range LiDAR<br>#High Fidelity #Automotive Grade #L2+</p>
-            <p style="margin-bottom:1rem;">Falcon K2는 Seyond의 포워드 엔지니어링으로 개발된 오토머티브 등급 LiDAR입니다. 최대 500m의 초장거리 감지와 조절 가능한 ROI(관심 영역)에서 포인트 밀도를 극대화하여 도로 위 물체를 정밀하게 추적합니다.</p>
-            <p style="margin-bottom:2rem;">1550nm 파장의 Eye-safe 레이저와 뛰어난 환경 적응력으로 L2+ 자율주행 및 스마트 교통 인프라 구축의 핵심 센서로, 대량 양산 체제가 갖춰진 제품입니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위 (최대)</td><td style="padding:0.75rem 0;color:var(--text-light);">1.5m ~ 500m</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">감지 범위 (10% 반사율)</td><td style="padding:0.75rem 0;color:var(--text-light);">250m @ 10% </td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">120° × 25°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.6° × 0.6°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 FPS (5 ~ 20)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">1550nm, Class 1 (IEC 60825-1)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C ~ +85°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67 (본체), IP69K (윈도우)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">58.9×228×149.6mm / 1.7kg</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">소비 전력</td><td style="padding:0.75rem 0;color:var(--text-light);">20W (9~32V DC)</td></tr>
-            </table>
-            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-light);border-radius:8px;font-size:0.85rem;color:var(--text-light);">
-              <strong style="color:var(--primary);">조절 가능한 ROI 지원</strong><br>
-              관심 영역을 유연하게 설정하여 원거리 소형 물체 정밀 감지 · ROS/ROS2 드라이버 제공
-            </div>
-            <div style="margin-top:1.5rem;">
-              <p style="font-size:0.85rem;font-weight:600;color:var(--text-light);margin-bottom:0.5rem;">적용 분야</p>
-              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">ADAS / L2+</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Smart City</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">ITS</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Robotics</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Smart Infrastructure</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Falcon K Lite -->
-      <div id="falcon-k-lite" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="falcon-detail-img">
-            <img src="https://cdn.imweb.me/thumbnail/20250320/2879a83dd8d27.png" alt="Falcon K Lite" style="max-width:100%;height:auto;border-radius:16px;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">FALCON K LITE</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Ultra-long Range LiDAR<br>#V2X #Smart City #ITS</p>
-            <p style="margin-bottom:1rem;">Falcon K Lite는 Falcon K1 LiDAR를 기반으로 Seyond이 개발한 초고성능 산업용 LiDAR로, V2X, 스마트 시티, 스마트 하이웨이 등 다양한 환경에 최적화되어 있습니다.</p>
-            <p style="margin-bottom:2rem;">500m 초장거리 감지와 ROI 모드에서 0.09°×0.15°의 초고해상도로 원거리 소형 물체를 정밀하게 인식합니다. 유연한 ROI 조정으로 장착 위치에 관계없이 높은 다양성의 포인트 클라우드를 제공합니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위 (최대)</td><td style="padding:0.75rem 0;color:var(--text-light);">1.5m ~ 500m</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">감지 범위 (10% 반사율)</td><td style="padding:0.75rem 0;color:var(--text-light);">200m @ 100 klx 직사광</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 non-ROI (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">120° × 25.6°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 ROI (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">120° × 9.6°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 ROI (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.09° × 0.15°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">스캐닝 라인</td><td style="padding:0.75rem 0;color:var(--text-light);">132CH</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 FPS (5~20 FPS 조정 가능)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">1550nm, Class 1 (IEC 60825-1)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C ~ +85°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67 (본체), IP69K (윈도우)</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">58.9×228×149.6mm / 1.75kg / 22.5W</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Falcon K2 Ultra -->
-      <div id="falcon-k2-ultra" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="falcon-detail-img">
-            <img src="https://cdn.imweb.me/thumbnail/20250320/2879a83dd8d27.png" alt="Falcon K2 Ultra" style="max-width:100%;height:auto;border-radius:16px;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">FALCON K2 ULTRA</h2>
-              <a href="#" class="btn-datasheet disabled" tabindex="-1" aria-disabled="true">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Ultra-long Range LiDAR<br>#High Resolution #900m Range</p>
-            <p style="margin-bottom:1rem;">Falcon K2 Ultra는 자체 설계 ASIC 칩 기반으로 고해상도와 초장거리 감지 능력을 동시에 구현한 플래그십 LiDAR입니다. 최대 900m의 감지 거리와 8가지 스캔 패턴 실시간 전환을 지원합니다.</p>
-            <p style="margin-bottom:2rem;">ADAS, 스마트 시티, 고속도로, 철도, 항만, 광산 등 다양한 분야에 적합하며, 자동차 등급 기준으로 설계되어 장기적인 안정성과 신뢰성을 보장합니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위</td><td style="padding:0.75rem 0;color:var(--text-light);">2m~900m (500m@10%)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (FOV)</td><td style="padding:0.75rem 0;color:var(--text-light);">120°×26°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">ROI 해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.089°×0.06°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">스캐닝 라인</td><td style="padding:0.75rem 0;color:var(--text-light);">152ch (최대 216ch)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10FPS (기본) / 3FPS</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">1550nm, Class 1 (Eye-safe)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C~85°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67 (본체), IP69K (윈도우)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">인터페이스</td><td style="padding:0.75rem 0;color:var(--text-light);">1000Base-T1 Ethernet (UDP, TCP/IP)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시간 동기화</td><td style="padding:0.75rem 0;color:var(--text-light);">NTP, PTP, gPTP</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">크기 (H×W×D)</td><td style="padding:0.75rem 0;color:var(--text-light);">60mm×228mm×150mm</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">무게</td><td style="padding:0.75rem 0;color:var(--text-light);">1.7kg</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">소비 전력</td><td style="padding:0.75rem 0;color:var(--text-light);">20W (9~24V DC)</td></tr>
-            </table>
-            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-light);border-radius:8px;font-size:0.85rem;color:var(--text-light);">
-              <strong style="color:var(--primary);">스캔 패턴 8종 실시간 전환 지원</strong><br>
-              26°/22°/21°/20° FOV, 1x/2x ROI, 3Hz 저속 모드 등 다양한 운용 모드 제공
-            </div>
-            <div style="margin-top:1.5rem;">
-              <p style="font-size:0.85rem;font-weight:600;color:var(--text-light);margin-bottom:0.5rem;">적용 분야</p>
-              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">ADAS</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Smart City</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Highway</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Railway</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Port</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Mining</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Robotics</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Robin W -->
-      <div id="robin-w" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div style="display:flex;align-items:center;justify-content:center;">
-            <img src="https://cdn.imweb.me/thumbnail/20250319/bf561b0d71753.png" alt="Robin W LiDAR" style="max-width:100%;height:auto;border-radius:16px;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">ROBIN W</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Wide-angle LiDAR<br>#Compact #Versatile</p>
-            <p style="margin-bottom:1rem;">Robin W는 광각 감지에 최적화된 905nm 계열의 LiDAR 센서입니다. Side detection 및 근거리 광각 모니터링에 탁월한 성능을 발휘합니다.</p>
-            <p style="margin-bottom:2rem;">컴팩트한 디자인으로 다양한 환경에 유연하게 설치 가능하며, 대량 양산을 통해 안정적인 품질과 가격 경쟁력을 확보하고 있습니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">파장</td><td style="padding:0.75rem 0;color:var(--text-light);">905nm</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각</td><td style="padding:0.75rem 0;color:var(--text-light);">광각 (Wide-angle)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">기술</td><td style="padding:0.75rem 0;color:var(--text-light);">Solid-state</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">적용 분야</td><td style="padding:0.75rem 0;color:var(--text-light);">Side detection, 로봇, 산업자동화</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Robin E1X Plus -->
-      <div id="robin-e1x-plus" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div style="display:flex;align-items:center;justify-content:center;">
-            <img src="https://cdn.imweb.me/thumbnail/20250320/210ad4ae58b66.png" alt="Robin E1X Plus LiDAR" style="max-width:100%;height:auto;border-radius:16px;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">ROBIN E1X PLUS</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Long Range LiDAR<br>#192 Lines #Ultra-low Power #Automotive</p>
-            <p style="margin-bottom:1rem;">Robin E1X Plus는 E1X의 성능을 한 단계 높인 차세대 장거리 LiDAR입니다. 192라인 단방향 스캐닝과 0.1°×0.1° 초고해상도로 최대 250m 감지 범위를 제공하며, 초당 2,304,000포인트의 고밀도 포인트 클라우드를 생성합니다.</p>
-            <p style="margin-bottom:2rem;">31mm×107mm×101mm의 초소형 폼팩터와 ~8W 저전력 설계로 차량 탑재 및 도로변 설치 모두에 최적화되어 있으며, Client SDK와 ROS/ROS2 드라이버를 지원합니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위 (최대)</td><td style="padding:0.75rem 0;color:var(--text-light);">1m ~ 250m</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">감지 범위 (10% 반사율)</td><td style="padding:0.75rem 0;color:var(--text-light);">200m</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">120° × 19.2°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.1° × 0.1°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">스캐닝 라인</td><td style="padding:0.75rem 0;color:var(--text-light);">192</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 FPS</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">940nm, Class 1 (IEC 60825-1)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C ~ +85°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67 (본체), IP69K (윈도우)</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">31×107×101mm / 450g / ~8W</td></tr>
-            </table>
-            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-light);border-radius:8px;font-size:0.85rem;color:var(--text-light);">
-              <strong style="color:var(--primary);">E1X 대비 업그레이드 포인트</strong><br>
-              스캐닝 라인 96→192 (2배 향상) · FOV 수직 19.2°로 확장 · Client SDK 추가 지원
-            </div>
-            <div style="margin-top:1.5rem;">
-              <p style="font-size:0.85rem;font-weight:600;color:var(--text-light);margin-bottom:0.5rem;">적용 분야</p>
-              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">ADAS / AD</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Smart City</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">ITS</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Railway</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Port</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-       <!-- Hummingbird 180 -->
-      <div id="hummingbird-180" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="hb-detail-img">
-            <img src="images/Hummingbird_180.png" alt="Hummingbird Mini LiDAR">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">HUMMINGBIRD 180</h2>
-              <a href="#" class="btn-datasheet disabled" tabindex="-1" aria-disabled="true">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Ultra-Wide Fully Solid-state LiDAR<br>#120g #USB-C #Modular #Easy Integration</p>
-            <p style="margin-bottom:1rem;">Hummingbird 180는 Seyond의 초광각 솔리드 스테이트 LiDAR입니다. 50×25×26mm, 120g의 소형 폼팩터에 3W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 사용 가능합니다.</p>
-            <p style="margin-bottom:2rem;">USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위</td><td style="padding:0.75rem 0;color:var(--text-light);">0.1m ~ 10m (실내, 10% 반사율)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">180° × 54°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">픽셀 수 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">2700 (30×30x3) points/frame</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">2.1° × 1.8°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 / 25 / 30 / 60 Hz</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">인터페이스</td><td style="padding:0.75rem 0;color:var(--text-light);">USB Type-C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-20°C ~ +65°C</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">50×25×26mm / 120g / 3W</td></tr>
-            </table>
-            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-light);border-radius:8px;font-size:0.85rem;color:var(--text-light);">
-              <strong style="color:var(--primary);">최대 180° 커버리지</strong><br>
-            </div>
-            <div style="margin-top:1.5rem;">
-              <p style="font-size:0.85rem;font-weight:600;color:var(--text-light);margin-bottom:0.5rem;">적용 분야</p>
-              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">소형 로봇 / AMR</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">드론</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">스마트 기기</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">실내 매핑</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">제스처 인식</span>
-              </div>
-            </div>
-            <div class="product-price" style="border-top:1px solid var(--border);margin-top:1.75rem;padding-top:1.25rem;">
-              <p class="price-label" data-i18n="price-label">가격</p>
-              <p class="price-inquiry" data-i18n="price-inquiry">출시 예정</p>
-              <p class="price-note" data-i18n="price-note">* 출시 일정 및 가격은 추후 공지 예정입니다.</p>
-            </div>
-            <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
-              <button class="btn-quote" data-i18n="btn-preorder" onclick="openQuote('Hummingbird Mini')">사전 문의</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hummingbird Mini -->
-      <div id="hummingbird-mini" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="hb-detail-img">
-            <img src="images/Hummingbird_Mini.png" alt="Hummingbird Mini LiDAR">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">HUMMINGBIRD MINI</h2>
-              <a href="#" class="btn-datasheet disabled" tabindex="-1" aria-disabled="true">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Ultra-compact Fully Solid-state LiDAR<br>#60g #USB-C #Modular #Easy Integration</p>
-            <p style="margin-bottom:1rem;">Hummingbird Mini는 Seyond의 초소형 완전 솔리드 스테이트 LiDAR입니다. 50×20×26mm, 60g의 극소형 폼팩터에 <2W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 유연하게 통합 가능합니다.</p>
-            <p style="margin-bottom:2rem;">모듈식 설계로 최대 180° 커버리지까지 확장 가능하며, USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위</td><td style="padding:0.75rem 0;color:var(--text-light);">0.1m ~ 10m (실내, 10% 반사율)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">65° × 54°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">픽셀 수 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">900 (30×30) points/frame</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">2.1° × 1.8°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 / 25 / 30 / 60 Hz</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">인터페이스</td><td style="padding:0.75rem 0;color:var(--text-light);">USB Type-C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-20°C ~ +65°C</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">50×20×26mm / 60g / &lt;2W</td></tr>
-            </table>
-            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-light);border-radius:8px;font-size:0.85rem;color:var(--text-light);">
-              <strong style="color:var(--primary);">모듈 확장으로 최대 180° 커버리지</strong><br>
-              단일 유닛 65°×54° · 복수 모듈 조합 시 최대 180° 광각 커버리지 구현 가능
-            </div>
-            <div style="margin-top:1.5rem;">
-              <p style="font-size:0.85rem;font-weight:600;color:var(--text-light);margin-bottom:0.5rem;">적용 분야</p>
-              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">소형 로봇 / AMR</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">드론</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">스마트 기기</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">실내 매핑</span>
-                <span style="background:var(--bg-light);padding:0.3rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">제스처 인식</span>
-              </div>
-            </div>
-            <div class="product-price" style="border-top:1px solid var(--border);margin-top:1.75rem;padding-top:1.25rem;">
-              <p class="price-label" data-i18n="price-label">가격</p>
-              <p class="price-inquiry" data-i18n="price-inquiry">출시 예정</p>
-              <p class="price-note" data-i18n="price-note">* 출시 일정 및 가격은 추후 공지 예정입니다.</p>
-            </div>
-            <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
-              <button class="btn-quote" data-i18n="btn-preorder" onclick="openQuote('Hummingbird Mini')">사전 문의</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hummingbird HD1 - Automotive -->
-      <div id="hummingbird-auto" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="hb-detail-img">
-            <img src="images/Hummingbird_Automotive.png" alt="Hummingbird HD1 Automotive">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">HUMMINGBIRD HD1</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Automotive Fully Solid-state LiDAR<br>#Ultra-wide FOV #Automotive Grade</p>
-            <p style="margin-bottom:1rem;">Hummingbird HD1은 자동차 OEM을 위한 완전 솔리드 스테이트 LiDAR입니다. 혁신적인 전자 스캐닝 설계로 기계적 부품 없이 뛰어난 내구성과 신뢰성을 보장하며, -40°C~85°C 광범위 동작 온도를 지원합니다.</p>
-            <p style="margin-bottom:2rem;">140°×100° 초광각 시야각과 0.55°×0.52° 고해상도로 도킹, 주차 보조, 보행자 감지 등 고밀도 환경에서의 근거리 정밀 3D 인지를 실현합니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위</td><td style="padding:0.75rem 0;color:var(--text-light);">0.1m ~ 50m (30m @10%)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (FOV)</td><td style="padding:0.75rem 0;color:var(--text-light);">140° × 100°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.55° × 0.52°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">채널 수</td><td style="padding:0.75rem 0;color:var(--text-light);">192CH</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 fps</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">940nm, Class 1 (IEC 60825-1)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C ~ 85°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67, IP69</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">80×55×45.5mm / 200g / 8W</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hummingbird HD1-R - Robotics -->
-      <div id="hummingbird-robot" class="product-detail" style="display:none;">
-        <div class="about-grid">
-          <div class="hb-detail-img">
-            <img src="images/Hummingbird_Robotics.png" alt="Hummingbird HD1-R Robotics" style="max-width:55%;">
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-              <h2 style="color:var(--primary);margin-bottom:0;">HUMMINGBIRD HD1-R</h2>
-              <a href="#" class="btn-datasheet">Datasheet &amp; Manual</a>
-            </div>
-            <p class="product-tag" style="font-size:1rem;margin-bottom:1.5rem;">Robotics Fully Solid-state LiDAR<br>#Compact #AMR #AGV</p>
-            <p style="margin-bottom:1rem;">Hummingbird HD1-R은 로봇(AMR/AGV) 전용으로 설계된 완전 솔리드 스테이트 LiDAR입니다. 37×92×45mm의 초소형 폼팩터로 다양한 로봇 플랫폼에 유연하게 통합 가능합니다.</p>
-            <p style="margin-bottom:2rem;">Automotive 버전과 동일한 140°×100° 초광각 시야각 및 192CH를 제공하면서도 더 작은 크기와 낮은 소비 전력(≤6W)으로 배터리 구동 로봇에 최적화되었습니다.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;width:40%;">감지 범위</td><td style="padding:0.75rem 0;color:var(--text-light);">0.1m ~ 50m (30m @10%)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">시야각 (FOV)</td><td style="padding:0.75rem 0;color:var(--text-light);">140° × 100°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">해상도 (H×V)</td><td style="padding:0.75rem 0;color:var(--text-light);">0.55° × 0.52°</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">채널 수</td><td style="padding:0.75rem 0;color:var(--text-light);">192CH</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">프레임 레이트</td><td style="padding:0.75rem 0;color:var(--text-light);">10 fps</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">파장 / 안전 등급</td><td style="padding:0.75rem 0;color:var(--text-light);">940nm, Class 1 (IEC 60825-1)</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">동작 온도</td><td style="padding:0.75rem 0;color:var(--text-light);">-40°C ~ 60°C</td></tr>
-              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem 0;font-weight:600;">방수방진</td><td style="padding:0.75rem 0;color:var(--text-light);">IP67, IP69</td></tr>
-              <tr><td style="padding:0.75rem 0;font-weight:600;">크기 / 무게</td><td style="padding:0.75rem 0;color:var(--text-light);">37×92×45mm / 220g / 6W</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Quote Request Modal -->
-  <div class="quote-overlay" id="quoteOverlay">
-    <div class="quote-modal">
-      <button class="quote-close" onclick="closeQuote()">&times;</button>
-      <h3 data-i18n="modal-title">견적 요청</h3>
-      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-        <div class="quote-product" id="quoteProductName" style="margin:0;"></div>
-        <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:500;cursor:pointer;white-space:nowrap;">
-          <input type="checkbox" id="otherInquiryCheck" onchange="toggleOtherInquiry(this.checked)" style="width:1rem;height:1rem;cursor:pointer;accent-color:var(--primary);">
-          <span data-i18n="other-inquiry">기타문의</span>
-        </label>
-      </div>
-      <form id="quoteForm">
-        <div class="form-group">
-          <label data-i18n="label-company">회사명 *</label>
-          <input type="text" id="quoteCompany" placeholder="회사명을 입력해주세요" data-i18n-placeholder="ph-company" required>
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-name">담당자명</label>
-          <input type="text" id="quoteName" placeholder="성함을 입력해주세요" data-i18n-placeholder="ph-name">
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-email">이메일 *</label>
-          <input type="email" id="quoteEmail" placeholder="email@company.com" required>
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-phone">연락처</label>
-          <input type="tel" id="quotePhone" placeholder="010-0000-0000">
-        </div>
-        <div class="form-group" id="qtyGroup">
-          <label id="qtyLabel" data-i18n="label-qty">주문 수량 *</label>
-          <input type="text" id="quoteQty" placeholder="예: 10대, 100대, 샘플 1대" data-i18n-placeholder="ph-qty" required>
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-message">추가 요청사항</label>
-          <textarea id="quoteMessage" placeholder="납기, 용도, 기술 문의 등 추가 사항을 입력해주세요" data-i18n-placeholder="ph-message"></textarea>
-        </div>
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="btn-submit">이메일로 견적 요청 보내기</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Sticky Quote Bar -->
-  <div id="sticky-bar" class="sticky-quote-bar">
-    <div class="container">
-      <div class="sticky-bar-inner">
-        <span class="sticky-bar-name" id="sticky-product-name">Falcon K2</span>
-        <div class="sticky-bar-right">
-          <div class="sticky-bar-price-wrap">
-            <span class="sticky-bar-price" id="sticky-product-price">₩14,000,000</span>
-          </div>
-          <button class="sticky-bar-btn" id="sticky-quote-btn" data-i18n="sticky-btn">견적 받기</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo-text">RAYTON</div>
-          <span class="logo-sub">Sensor Solutions</span>
-          <p>Seyond LiDAR의 한국 총판사로서 다양한 산업군에 최적의 LiDAR 솔루션을 제공합니다.</p>
-        </div>
-        <div>
-          <h4>Products</h4>
-          <ul>
-            <li><a href="index.html">Falcon K</a></li>
-            <li><a href="index.html">Falcon K2 Ultra</a></li>
-            <li><a href="index.html">Robin W</a></li>
-            <li><a href="index.html">Robin E1X</a></li>
-            <li><a href="index.html">Hummingbird HD1</a></li>
-            <li><a href="index.html">Hummingbird HD1-R</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="pages/applications.html">Applications</a></li>
-            <li><a href="pages/developer.html">Developer</a></li>
-            <li><a href="pages/media.html">Media</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>Rayton Inc</li>
-            <li>620, Teheranro 501</li>
-            <li>Gangnam-gu, Seoul, Korea</li>
-            <li><a href="mailto:info@rayton.ai">info@rayton.ai</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Rayton Inc. All rights reserved.</span>
-        <span>Seyond LiDAR Korea</span>
-      </div>
-    </div>
-  </footer>
+  <!-- Footer (injected by js/site-chrome.js) -->
+  <div id="site-footer"></div>
 
   <script src="js/main.js"></script>
-  <script>
-    let currentProduct = '';
-    let currentLang = 'kr';
 
-    const productData = {
-      'falcon-k':        { name: 'Falcon K2',       price: '₩15,700,000', inquiry: false },
-      'falcon-k-lite':   { name: 'Falcon K Lite',   price: '₩13,070,000', inquiry: false },
-      'falcon-k2-ultra': { name: 'Falcon K2 Ultra', price: '출시 예정',    inquiry: true  },
-      'robin-w':         { name: 'Robin W',          price: '₩8,560,000',  inquiry: false },
-      'robin-e1x-plus':  { name: 'Robin E1X Plus',   price: '₩8,560,000',  inquiry: false },
-      'hummingbird-180':   { name: 'Hummingbird 180',   price: '출시 예정',   inquiry: true  },
-      'hummingbird-mini':  { name: 'Hummingbird Mini',  price: '출시 예정',   inquiry: true  },
-      'hummingbird-auto':  { name: 'Hummingbird HD1',   price: '₩2,230,000', inquiry: false },
-      'hummingbird-robot': { name: 'Hummingbird HD1-R', price: '₩2,230,000', inquiry: false },
-    };
-
-    function setStickyBar(productId) {
-      const data = productData[productId];
-      if (!data) return;
-      const priceEl = document.getElementById('sticky-product-price');
-      document.getElementById('sticky-product-name').textContent = data.name;
-      priceEl.textContent = data.price;
-      priceEl.classList.toggle('is-inquiry', data.inquiry);
-      document.getElementById('sticky-quote-btn').onclick = () => openQuote(data.name);
-    }
-
-    setStickyBar('falcon-k');
-
-    const stickyBar = document.getElementById('sticky-bar');
-    let detailVisible = false;
-
-    function updateStickyPosition() {
-      if (!detailVisible) {
-        stickyBar.classList.remove('visible');
-        return;
-      }
-      stickyBar.classList.add('visible');
-      const footerRect = document.querySelector('.footer').getBoundingClientRect();
-      const overlap = window.innerHeight - footerRect.top;
-      stickyBar.style.bottom = (overlap > 0 ? overlap : 0) + 'px';
-    }
-
-    new IntersectionObserver(entries => {
-      detailVisible = entries[0].isIntersecting;
-      updateStickyPosition();
-    }, { threshold: 0.01 }).observe(document.getElementById('product-detail-section'));
-
-    window.addEventListener('scroll', updateStickyPosition, { passive: true });
-
-    const falconSubNav = document.getElementById('falcon-sub-nav');
-    const falconCard = document.getElementById('falcon-card');
-    const hbSubNav = document.getElementById('hb-sub-nav');
-
-    document.querySelectorAll('.overview-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const target = card.dataset.target;
-        document.querySelectorAll('.overview-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        document.querySelectorAll('.product-detail').forEach(d => d.style.display = 'none');
-        const detail = document.getElementById(target);
-        if (detail) detail.style.display = 'block';
-        setStickyBar(target);
-        falconSubNav.classList.toggle('hidden', card.id !== 'falcon-card');
-        hbSubNav.classList.toggle('hidden', card.id !== 'hb-card');
-      });
-    });
-
-    const falconIndicator = document.querySelector('.falcon-toggle-indicator');
-    function moveFalconIndicator(btn) {
-      const toggle = btn.closest('.falcon-toggle');
-      const toggleRect = toggle.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      falconIndicator.style.width = btnRect.width + 'px';
-      falconIndicator.style.height = btnRect.height + 'px';
-      falconIndicator.style.transform = `translateX(${btnRect.left - toggleRect.left - 5}px)`;
-    }
-
-    // Init indicator on active button (no animation on load)
-    const initBtn = document.querySelector('.falcon-ver-btn.active');
-    if (initBtn) {
-      falconIndicator.style.transition = 'none';
-      moveFalconIndicator(initBtn);
-      requestAnimationFrame(() => {
-        falconIndicator.style.transition = '';
-      });
-    }
-
-    document.querySelectorAll('.falcon-ver-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const ver = this.dataset.ver;
-
-        document.querySelectorAll('.falcon-ver-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        moveFalconIndicator(this);
-
-        falconCard.dataset.target = ver;
-        document.getElementById('falcon-card-range').textContent = this.dataset.range;
-
-        document.querySelectorAll('.overview-card').forEach(c => c.classList.remove('selected'));
-        falconCard.classList.add('selected');
-        document.querySelectorAll('.product-detail').forEach(d => d.style.display = 'none');
-        const detail = document.getElementById(ver);
-        if (detail) detail.style.display = 'block';
-        setStickyBar(ver);
-        hbSubNav.classList.add('hidden');
-      });
-    });
-
-    const hbIndicator = document.querySelector('.hb-toggle-indicator');
-    function moveHbIndicator(btn) {
-      const toggle = btn.closest('.hb-version-toggle');
-      const toggleRect = toggle.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      hbIndicator.style.width = btnRect.width + 'px';
-      hbIndicator.style.height = btnRect.height + 'px';
-      hbIndicator.style.transform = `translateX(${btnRect.left - toggleRect.left - 5}px)`;
-    }
-
-    const hbInitBtn = document.querySelector('.hb-ver-btn.active');
-    if (hbInitBtn) {
-      hbIndicator.style.transition = 'none';
-      moveHbIndicator(hbInitBtn);
-      requestAnimationFrame(() => { hbIndicator.style.transition = ''; });
-    }
-
-    document.querySelectorAll('.hb-ver-btn').forEach(btn => {
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const ver = this.dataset.ver;
-        const img = this.dataset.img;
-        const label = this.dataset.label;
-        const card = document.getElementById('hb-card');
-
-        document.querySelectorAll('.hb-ver-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        moveHbIndicator(this);
-
-        card.dataset.target = ver;
-        document.getElementById('hb-card-img').src = img;
-        document.getElementById('hb-card-label').textContent = label;
-
-        document.querySelectorAll('.overview-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        document.querySelectorAll('.product-detail').forEach(d => d.style.display = 'none');
-        const detail = document.getElementById(ver);
-        if (detail) {
-          detail.style.display = 'block';
-        }
-        setStickyBar(ver);
-      });
-    });
-
-    function openQuote(productName) {
-      currentProduct = productName;
-      document.getElementById('quoteProductName').textContent = productName + (currentLang === 'en' ? ' Quote Request' : ' 견적 요청');
-      document.getElementById('otherInquiryCheck').checked = false;
-      toggleOtherInquiry(false);
-      document.getElementById('quoteOverlay').classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeQuote() {
-      document.getElementById('quoteOverlay').classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    function toggleOtherInquiry(isOther) {
-      const qtyInput = document.getElementById('quoteQty');
-      const qtyLabel = document.getElementById('qtyLabel');
-      const qtyGroup = document.getElementById('qtyGroup');
-      if (isOther) {
-        qtyInput.disabled = true;
-        qtyInput.required = false;
-        qtyInput.value = '';
-        qtyLabel.textContent = currentLang === 'en' ? 'Order Quantity' : '주문 수량';
-        qtyGroup.style.opacity = '0.4';
-      } else {
-        qtyInput.disabled = false;
-        qtyInput.required = true;
-        qtyLabel.textContent = currentLang === 'en' ? 'Order Quantity *' : '주문 수량 *';
-        qtyGroup.style.opacity = '1';
-      }
-    }
-
-    document.getElementById('quoteOverlay').addEventListener('click', function(e) {
-      if (e.target === this) closeQuote();
-    });
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeQuote();
-    });
-
-    document.getElementById('quoteForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const company = document.getElementById('quoteCompany').value;
-      const name = document.getElementById('quoteName').value;
-      const email = document.getElementById('quoteEmail').value;
-      const phone = document.getElementById('quotePhone').value;
-      const qty = document.getElementById('quoteQty').value;
-      const message = document.getElementById('quoteMessage').value;
-      const isOther = document.getElementById('otherInquiryCheck').checked;
-
-      const inquiryType = isOther ? '기타문의' : '견적 요청';
-      const subject = encodeURIComponent(currentProduct + ' ' + inquiryType + ' - ' + company);
-      const qtyLine = isOther ? '' : '주문 수량: ' + qty + '\n';
-      const body = encodeURIComponent(
-        '[ ' + currentProduct + ' ' + inquiryType + ' ]\n\n' +
-        '회사명: ' + company + '\n' +
-        '담당자: ' + name + '\n' +
-        '이메일: ' + email + '\n' +
-        '연락처: ' + (phone || '-') + '\n' +
-        qtyLine +
-        '\n추가 요청사항:\n' + (message || '없음') + '\n\n' +
-        '---\n' +
-        'RAYTON 홈페이지 견적 요청 폼에서 발송'
-      );
-
-      window.location.href = 'mailto:info@rayton.ai?subject=' + subject + '&body=' + body;
-      closeQuote();
-    });
-  </script>
-
-  <script>
-    // UI string translations
-    const i18nStrings = {
-      kr: {
-        'section-title': 'Seyond LiDAR 제품군',
-        'section-desc': '제품을 클릭하면 상세 스펙을 확인할 수 있습니다.',
-        'cat-industrial': '산업안전 / 보안',
-        'cat-robotics': '로보틱스',
-        'price-label': '가격',
-        'price-inquiry': '출시 예정',
-        'price-note': '* 출시 일정 및 가격은 추후 공지 예정입니다.',
-        'btn-preorder': '사전 문의',
-        'modal-title': '견적 요청',
-        'other-inquiry': '기타문의',
-        'label-company': '회사명 *',
-        'label-name': '담당자명',
-        'label-email': '이메일 *',
-        'label-phone': '연락처',
-        'label-qty': '주문 수량 *',
-        'label-message': '추가 요청사항',
-        'btn-submit': '이메일로 견적 요청 보내기',
-        'sticky-btn': '견적 받기',
-        'ph-company': '회사명을 입력해주세요',
-        'ph-name': '성함을 입력해주세요',
-        'ph-qty': '예: 10대, 100대, 샘플 1대',
-        'ph-message': '납기, 용도, 기술 문의 등 추가 사항을 입력해주세요',
-      },
-      en: {
-        'section-title': 'Seyond LiDAR Products',
-        'section-desc': 'Click a product to view its detailed specifications.',
-        'cat-industrial': 'Industrial Safety / Security',
-        'cat-robotics': 'Robotics',
-        'price-label': 'Price',
-        'price-inquiry': 'Coming Soon',
-        'price-note': '* Launch schedule and pricing will be announced.',
-        'btn-preorder': 'Pre-order Inquiry',
-        'modal-title': 'Request a Quote',
-        'other-inquiry': 'Other Inquiry',
-        'label-company': 'Company *',
-        'label-name': 'Contact Name',
-        'label-email': 'Email *',
-        'label-phone': 'Phone',
-        'label-qty': 'Order Quantity *',
-        'label-message': 'Additional Notes',
-        'btn-submit': 'Send Quote Request via Email',
-        'sticky-btn': 'Get a Quote',
-        'ph-company': 'Enter company name',
-        'ph-name': 'Enter your name',
-        'ph-qty': 'e.g., 10 units, 100 units, 1 sample',
-        'ph-message': 'Delivery schedule, use case, technical inquiries, etc.',
-      }
-    };
-
-    // Spec table label translations (first column)
-    const specLabelMap = {
-      '감지 범위 (최대)': 'Max Detection Range',
-      '감지 범위 (10% 반사율)': 'Range @ 10% Reflectivity',
-      '감지 범위': 'Detection Range',
-      '시야각 non-ROI (H×V)': 'Non-ROI FOV (H×V)',
-      '시야각 ROI (H×V)': 'ROI FOV (H×V)',
-      '시야각 (H×V)': 'FOV (H×V)',
-      '시야각 (FOV)': 'FOV',
-      '시야각': 'FOV',
-      '해상도 ROI (H×V)': 'ROI Resolution (H×V)',
-      'ROI 해상도 (H×V)': 'ROI Resolution (H×V)',
-      '해상도 (H×V)': 'Resolution (H×V)',
-      '스캐닝 라인': 'Scan Lines',
-      '프레임 레이트': 'Frame Rate',
-      '파장 / 안전 등급': 'Wavelength / Safety Class',
-      '파장': 'Wavelength',
-      '동작 온도': 'Operating Temp.',
-      '방수방진': 'IP Rating',
-      '크기 (H×W×D)': 'Dimensions (H×W×D)',
-      '크기 / 무게': 'Dimensions / Weight',
-      '무게': 'Weight',
-      '소비 전력': 'Power Consumption',
-      '채널 수': 'Channels',
-      '인터페이스': 'Interface',
-      '시간 동기화': 'Time Sync',
-      '픽셀 수 (H×V)': 'Pixels (H×V)',
-      '기술': 'Technology',
-      '적용 분야': 'Applications',
-    };
-
-    // Spec table value translations (second column, Korean values only)
-    const specValueMap = {
-      '광각 (Wide-angle)': 'Wide-angle',
-      'Side detection, 로봇, 산업자동화': 'Side detection, Robotics, Industrial Automation',
-      '0.1m ~ 10m (실내, 10% 반사율)': '0.1m – 10m (Indoor, 10% reflectivity)',
-      '200m @ 100 klx 직사광': '200m @ 100 klx direct sunlight',
-      '10 FPS (5~20 FPS 조정 가능)': '10 FPS (adjustable: 5–20 FPS)',
-      'IP67 (본체), IP69K (윈도우)': 'IP67 (body), IP69K (window)',
-      '152ch (최대 216ch)': '152ch (up to 216ch)',
-    };
-
-    // Product description paragraph translations
-    const descMap = {
-      'Falcon K2는 Seyond의 포워드 엔지니어링으로 개발된 오토머티브 등급 LiDAR입니다. 최대 500m의 초장거리 감지와 조절 가능한 ROI(관심 영역)에서 포인트 밀도를 극대화하여 도로 위 물체를 정밀하게 추적합니다.':
-        'Developed through Seyond\'s forward engineering, the Falcon K2 is an automotive-grade LiDAR. It achieves ultra-long-range detection up to 500m and maximizes point density within an adjustable ROI to precisely track objects on the road.',
-      '1550nm 파장의 Eye-safe 레이저와 뛰어난 환경 적응력으로 L2+ 자율주행 및 스마트 교통 인프라 구축의 핵심 센서로, 대량 양산 체제가 갖춰진 제품입니다.':
-        'With an eye-safe 1550nm laser and outstanding environmental adaptability, it serves as a core sensor for L2+ autonomous driving and smart transportation infrastructure — available in mass production.',
-      'Falcon K Lite는 Falcon K1 LiDAR를 기반으로 Seyond이 개발한 초고성능 산업용 LiDAR로, V2X, 스마트 시티, 스마트 하이웨이 등 다양한 환경에 최적화되어 있습니다.':
-        'Built on the Falcon K1 LiDAR, Falcon K Lite is a high-performance industrial LiDAR developed by Seyond, optimized for V2X, smart cities, smart highways, and more.',
-      '500m 초장거리 감지와 ROI 모드에서 0.09°×0.15°의 초고해상도로 원거리 소형 물체를 정밀하게 인식합니다. 유연한 ROI 조정으로 장착 위치에 관계없이 높은 다양성의 포인트 클라우드를 제공합니다.':
-        'With up to 500m detection range and 0.09°×0.15° ultra-high resolution in ROI mode, it precisely detects small distant objects. Flexible ROI adjustment provides high-density point clouds regardless of mounting position.',
-      'Falcon K2 Ultra는 자체 설계 ASIC 칩 기반으로 고해상도와 초장거리 감지 능력을 동시에 구현한 플래그십 LiDAR입니다. 최대 900m의 감지 거리와 8가지 스캔 패턴 실시간 전환을 지원합니다.':
-        'Powered by a custom-designed ASIC chip, the Falcon K2 Ultra is Seyond\'s flagship LiDAR that achieves both high resolution and ultra-long-range detection simultaneously. It supports detection up to 900m with real-time switching between 8 scan patterns.',
-      'ADAS, 스마트 시티, 고속도로, 철도, 항만, 광산 등 다양한 분야에 적합하며, 자동차 등급 기준으로 설계되어 장기적인 안정성과 신뢰성을 보장합니다.':
-        'Designed to automotive-grade standards for long-term stability and reliability, it is suited for ADAS, smart cities, highways, railways, ports, mines, and beyond.',
-      'Robin W는 광각 감지에 최적화된 905nm 계열의 LiDAR 센서입니다. Side detection 및 근거리 광각 모니터링에 탁월한 성능을 발휘합니다.':
-        'Robin W is a 905nm LiDAR sensor optimized for wide-angle detection. It delivers excellent performance for side detection and short-range wide-angle monitoring.',
-      '컴팩트한 디자인으로 다양한 환경에 유연하게 설치 가능하며, 대량 양산을 통해 안정적인 품질과 가격 경쟁력을 확보하고 있습니다.':
-        'Its compact design enables flexible installation in diverse environments, and mass production ensures stable quality and competitive pricing.',
-      'Robin E1X Plus는 E1X의 성능을 한 단계 높인 차세대 장거리 LiDAR입니다. 192라인 단방향 스캐닝과 0.1°×0.1° 초고해상도로 최대 250m 감지 범위를 제공하며, 초당 2,304,000포인트의 고밀도 포인트 클라우드를 생성합니다.':
-        'Robin E1X Plus is the next-generation long-range LiDAR, elevating E1X performance to the next level. With 192-line unidirectional scanning and 0.1°×0.1° ultra-high resolution, it provides up to 250m detection range and generates 2,304,000 points per second.',
-      '31mm×107mm×101mm의 초소형 폼팩터와 ~8W 저전력 설계로 차량 탑재 및 도로변 설치 모두에 최적화되어 있으며, Client SDK와 ROS/ROS2 드라이버를 지원합니다.':
-        'The ultra-compact 31×107×101mm form factor and ~8W low-power design optimize it for both vehicle mounting and roadside installation. Supports Client SDK and ROS/ROS2 drivers.',
-      'Hummingbird 180는 Seyond의 초광각 솔리드 스테이트 LiDAR입니다. 50×25×26mm, 120g의 소형 폼팩터에 3W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 사용 가능합니다.':
-        'Hummingbird 180 is Seyond\'s ultra-wide-angle solid-state LiDAR. In a compact 50×25×26mm, 120g form factor with 3W ultra-low-power design, it operates even in space- and power-constrained environments.',
-      'USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.':
-        'A single USB Type-C cable handles both power supply and data transfer simultaneously. Optimized for precise indoor short-range sensing and small robots, drones, and smart devices.',
-      'Hummingbird Mini는 Seyond의 초소형 완전 솔리드 스테이트 LiDAR입니다. 50×20×26mm, 60g의 극소형 폼팩터에 <2W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 유연하게 통합 가능합니다.':
-        'Hummingbird Mini is Seyond\'s ultra-compact fully solid-state LiDAR. In an extremely small 50×20×26mm, 60g form factor with <2W ultra-low-power design, it integrates flexibly even in space- and power-constrained environments.',
-      '모듈식 설계로 최대 180° 커버리지까지 확장 가능하며, USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.':
-        'Its modular design enables expansion up to 180° coverage, while a single USB Type-C cable handles both power and data transfer. Optimized for precise indoor short-range sensing and small robots, drones, and smart devices.',
-      'Hummingbird HD1은 자동차 OEM을 위한 완전 솔리드 스테이트 LiDAR입니다. 혁신적인 전자 스캐닝 설계로 기계적 부품 없이 뛰어난 내구성과 신뢰성을 보장하며, -40°C~85°C 광범위 동작 온도를 지원합니다.':
-        'Hummingbird HD1 is a fully solid-state LiDAR for automotive OEMs. Its innovative electronic scanning design ensures exceptional durability and reliability without mechanical components, supporting a wide operating temperature range of -40°C to 85°C.',
-      '140°×100° 초광각 시야각과 0.55°×0.52° 고해상도로 도킹, 주차 보조, 보행자 감지 등 고밀도 환경에서의 근거리 정밀 3D 인지를 실현합니다.':
-        'With a 140°×100° ultra-wide FOV and 0.55°×0.52° high resolution, it enables precise short-range 3D perception in dense environments — from docking and parking assistance to pedestrian detection.',
-      'Hummingbird HD1-R은 로봇(AMR/AGV) 전용으로 설계된 완전 솔리드 스테이트 LiDAR입니다. 37×92×45mm의 초소형 폼팩터로 다양한 로봇 플랫폼에 유연하게 통합 가능합니다.':
-        'Hummingbird HD1-R is a fully solid-state LiDAR designed specifically for robots (AMR/AGV). Its ultra-compact 37×92×45mm form factor enables flexible integration into various robot platforms.',
-      'Automotive 버전과 동일한 140°×100° 초광각 시야각 및 192CH를 제공하면서도 더 작은 크기와 낮은 소비 전력(≤6W)으로 배터리 구동 로봇에 최적화되었습니다.':
-        'While offering the same 140°×100° ultra-wide FOV and 192CH as the Automotive version, it is optimized for battery-powered robots with a smaller footprint and lower power consumption (≤6W).',
-    };
-
-    // Callout box translations (keyed by strong text)
-    const calloutMap = {
-      '조절 가능한 ROI 지원': { strong: 'Adjustable ROI Support', body: 'Flexibly configure the region of interest for precision long-range detection of small objects · ROS/ROS2 driver included' },
-      '스캔 패턴 8종 실시간 전환 지원': { strong: '8 Scan Patterns with Real-time Switching', body: '26°/22°/21°/20° FOV, 1x/2x ROI, 3Hz low-speed mode and more operational modes available' },
-      'E1X 대비 업그레이드 포인트': { strong: 'Key Upgrades over E1X', body: 'Scan lines 96→192 (2× improvement) · Vertical FOV expanded to 19.2° · Client SDK added' },
-      '최대 180° 커버리지': { strong: 'Up to 180° Coverage', body: '' },
-      '모듈 확장으로 최대 180° 커버리지': { strong: 'Up to 180° Coverage via Module Expansion', body: 'Single unit: 65°×54° · Multi-module configuration: up to 180° wide-angle coverage' },
-    };
-
-    // Application tag translations (Korean → English)
-    const tagMap = {
-      '소형 로봇 / AMR': 'Small Robot / AMR',
-      '드론': 'Drone',
-      '스마트 기기': 'Smart Device',
-      '실내 매핑': 'Indoor Mapping',
-      '제스처 인식': 'Gesture Recognition',
-    };
-
-    const priceEls = () => document.querySelectorAll('.card-price, .product-price, .sticky-bar-price-wrap');
-
-    let countryIsKR = false;
-
-    function applyPriceVisibility() {
-      priceEls().forEach(el => el.style.display = countryIsKR ? '' : 'none');
-    }
-
-    // Country detection: localStorage → geo-IP (independent of language)
-    const savedCountry = localStorage.getItem('country');
-    if (savedCountry) {
-      countryIsKR = savedCountry === 'KR';
-      applyPriceVisibility();
-    } else {
-      fetch('https://ipapi.co/json/')
-        .then(r => r.json())
-        .then(data => {
-          const code = data.country_code || 'XX';
-          localStorage.setItem('country', code);
-          countryIsKR = code === 'KR';
-          applyPriceVisibility();
-        })
-        .catch(() => { applyPriceVisibility(); });
-    }
-
-    function applyLang(lang) {
-      currentLang = lang;
-      const isKR = lang === 'kr';
-      const strings = i18nStrings[lang];
-
-      // Navbar indicator + dropdown state
-      document.getElementById('lang-current').textContent = isKR ? 'KR' : 'EN';
-      document.querySelectorAll('.lang-option').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === lang);
-      });
-
-      // data-i18n text swap
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (strings[key] !== undefined) el.textContent = strings[key];
-      });
-
-      // data-i18n-placeholder swap
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.dataset.i18nPlaceholder;
-        if (strings[key] !== undefined) el.placeholder = strings[key];
-      });
-
-      // Spec table label swap (first-column cells in product details)
-      document.querySelectorAll('.product-detail table td:first-child').forEach(td => {
-        const text = td.textContent.trim();
-        if (isKR) {
-          if (td.dataset.krText) td.textContent = td.dataset.krText;
-        } else {
-          if (!td.dataset.krText) td.dataset.krText = text;
-          const en = specLabelMap[td.dataset.krText];
-          if (en) td.textContent = en;
-        }
-      });
-
-      // Spec table value swap (second-column cells, Korean values only)
-      document.querySelectorAll('.product-detail table td:last-child').forEach(td => {
-        const text = td.textContent.trim();
-        if (isKR) {
-          if (td.dataset.krText) td.textContent = td.dataset.krText;
-        } else {
-          if (!td.dataset.krText && specValueMap[text]) td.dataset.krText = text;
-          if (td.dataset.krText) {
-            const en = specValueMap[td.dataset.krText];
-            if (en) td.textContent = en;
-          }
-        }
-      });
-
-      // Product description paragraphs
-      document.querySelectorAll('.product-detail p').forEach(p => {
-        if (isKR) {
-          if (p.dataset.krText) p.textContent = p.dataset.krText;
-        } else {
-          const text = p.textContent.trim();
-          // "적용 분야" heading
-          if (text === '적용 분야') {
-            if (!p.dataset.krText) p.dataset.krText = text;
-            p.textContent = 'Applications';
-            return;
-          }
-          // Description paragraphs
-          if (!p.dataset.krText && descMap[text]) p.dataset.krText = text;
-          if (p.dataset.krText) {
-            const en = descMap[p.dataset.krText];
-            if (en) p.textContent = en;
-          }
-        }
-      });
-
-      // Callout box swap (divs with a <strong> child inside product details)
-      document.querySelectorAll('.product-detail div[style*="background:var(--bg-light)"]').forEach(box => {
-        const strong = box.querySelector('strong');
-        if (!strong) return;
-        if (isKR) {
-          if (box.dataset.krHtml) box.innerHTML = box.dataset.krHtml;
-        } else {
-          const krKey = strong.dataset.krText || strong.textContent.trim();
-          const enData = calloutMap[krKey];
-          if (enData) {
-            if (!box.dataset.krHtml) box.dataset.krHtml = box.innerHTML;
-            box.innerHTML = `<strong style="color:var(--primary);">${enData.strong}</strong>${enData.body ? '<br>' + enData.body : ''}`;
-          }
-        }
-      });
-
-      // Application tag spans
-      document.querySelectorAll('.product-detail span[style*="background:var(--bg-light)"]').forEach(span => {
-        const text = span.textContent.trim();
-        if (isKR) {
-          if (span.dataset.krText) span.textContent = span.dataset.krText;
-        } else {
-          if (tagMap[text]) {
-            if (!span.dataset.krText) span.dataset.krText = text;
-            span.textContent = tagMap[text];
-          }
-        }
-      });
-
-      localStorage.setItem('lang', lang);
-    }
-
-    // Init language: localStorage → default KR
-    const saved = localStorage.getItem('lang');
-    if (saved) applyLang(saved);
-
-    // Dropdown toggle
-    const langToggle = document.getElementById('lang-toggle');
-    const langDropdown = document.getElementById('lang-dropdown');
-    langToggle.addEventListener('click', e => {
-      e.stopPropagation();
-      langDropdown.classList.toggle('open');
-    });
-    document.addEventListener('click', () => langDropdown.classList.remove('open'));
-
-    document.querySelectorAll('.lang-option').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyLang(btn.dataset.lang);
-        langDropdown.classList.remove('open');
-      });
-    });
-  </script>
-  <button class="back-to-top" aria-label="맨 위로">↑</button>
 </body>
 </html>
