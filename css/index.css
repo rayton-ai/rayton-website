@@ -227,6 +227,7 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  text-align: center;
   transition: all 0.2s;
 }
 .sticky-bar-btn:hover {
@@ -553,12 +554,15 @@
   .sticky-bar-right {
     width: 100%;
     gap: 1rem;
+    justify-content: center;
   }
   .sticky-bar-price-wrap { align-items: flex-start; }
   .sticky-bar-price { font-size: 1.1rem; }
   .sticky-bar-btn {
-    flex: 1;
-    padding: 0.8rem 1.5rem;
+    flex: 0 1 auto;
+    min-width: 190px;
+    max-width: 320px;
+    padding: 0.8rem 2rem;
     font-size: 0.92rem;
   }
 

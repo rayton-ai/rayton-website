@@ -191,9 +191,6 @@
       <div class="sticky-bar-inner">
         <span class="sticky-bar-name" id="sticky-product-name">Falcon K2</span>
         <div class="sticky-bar-right">
-          <div class="sticky-bar-price-wrap">
-            <span class="sticky-bar-price" id="sticky-product-price">₩15,700,000</span>
-          </div>
           <a class="sticky-bar-btn" id="sticky-quote-btn" href="../contact.html?product=falcon-k&amp;src=sticky" data-i18n="sticky-btn">견적 받기</a>
         </div>
       </div>
@@ -244,8 +241,9 @@
           stickyPrice.classList.toggle('is-inquiry', !!p.inquiry);
         }
         if (stickyBtn) stickyBtn.setAttribute('href', '../contact.html?product=' + v.target + '&src=sticky');
-        var navContact = document.querySelector('.nav-links a[href*="contact.html"]');
-        if (navContact) navContact.setAttribute('href', '../contact.html?product=' + v.target + '&src=nav');
+        document.querySelectorAll('.navbar a[href*="contact.html"]').forEach(function (a) {
+          a.setAttribute('href', '../contact.html?product=' + v.target + '&src=nav');
+        });
 
         document.title = v.title;
         var md = document.getElementById('meta-desc');
@@ -283,17 +281,10 @@
       });
 
       var stickyBar = document.getElementById('sticky-bar');
-      function updateSticky() {
-        if (!stickyBar) return;
+      if (stickyBar) {
         stickyBar.classList.add('visible');
-        var footer = document.querySelector('.footer');
-        if (!footer) return;
-        var overlap = window.innerHeight - footer.getBoundingClientRect().top;
-        stickyBar.style.bottom = (overlap > 0 ? overlap : 0) + 'px';
+        document.body.style.paddingBottom = (stickyBar.offsetHeight + 12) + 'px';
       }
-      updateSticky();
-      window.addEventListener('scroll', updateSticky, { passive: true });
-      window.addEventListener('resize', updateSticky);
 
       // Funnel: record which CTA led to the contact page.
       document.addEventListener('click', function (e) {

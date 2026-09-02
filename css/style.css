@@ -200,13 +200,18 @@ section {
     background: rgba(10, 26, 18, 0.98);
     flex-direction: column;
     padding: 1rem 2rem 2rem;
-    transform: translateY(-120%);
-    transition: var(--transition);
+    /* fully clears its own height + the 72px top offset, so no sliver peeks
+       above the navbar regardless of how many menu items there are */
+    transform: translateY(calc(-100% - 80px));
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
     gap: 0;
   }
 
   .nav-links.open {
     transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
   }
 
   .nav-links a {
@@ -236,13 +241,39 @@ section {
   box-shadow: 0 4px 14px rgba(78, 205, 196, 0.35);
 }
 
+/* Standalone CONTACT pill shown in the navbar bar on mobile (next to KR) */
+.nav-cta-mobile {
+  display: none;
+  align-items: center;
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nav-cta-mobile:hover { background: var(--accent-hover); color: var(--primary); }
+
 @media (max-width: 768px) {
-  .nav-links a.nav-cta {
-    display: block;
-    text-align: center;
-    margin: 0.75rem 0 0.25rem;
-    padding: 0.85rem 1rem;
-  }
+  /* CONTACT lives in the bar on mobile, so drop it from the slide-out menu */
+  .nav-links a.nav-cta { display: none; }
+  .nav-cta-mobile { display: inline-flex; }
+  .navbar .container { gap: 0.45rem; }
+  .lang-switcher { margin-left: auto; }
+  /* compact KR switcher to make room for the CONTACT pill */
+  .lang-btn { padding: 0.28rem 0.55rem; font-size: 0.72rem; }
+  .lang-btn svg { display: none; }
+}
+
+@media (max-width: 480px) {
+  .nav-logo .logo-sub { display: none; }
+}
+
+@media (max-width: 400px) {
+  .nav-cta-mobile { padding: 0.38rem 0.68rem; font-size: 0.7rem; }
+  .navbar .container { gap: 0.35rem; }
 }
 
 .nav-dropdown {

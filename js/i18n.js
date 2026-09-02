@@ -10,9 +10,6 @@ const i18nStrings = {
     'section-desc': '제품을 클릭하면 상세 스펙을 확인할 수 있습니다.',
     'cat-industrial': '산업안전 / 보안',
     'cat-robotics': '로보틱스',
-    'price-label': '가격',
-    'price-inquiry': '출시 예정',
-    'price-note': '* 출시 일정 및 가격은 추후 공지 예정입니다.',
     'btn-preorder': '사전 문의',
     'modal-title': '견적 요청',
     'other-inquiry': '기타문의',
@@ -52,9 +49,6 @@ const i18nStrings = {
     'section-desc': 'Click a product to view its detailed specifications.',
     'cat-industrial': 'Industrial Safety / Security',
     'cat-robotics': 'Robotics',
-    'price-label': 'Price',
-    'price-inquiry': 'Coming Soon',
-    'price-note': '* Launch schedule and pricing will be announced.',
     'btn-preorder': 'Pre-order Inquiry',
     'modal-title': 'Request a Quote',
     'other-inquiry': 'Other Inquiry',
@@ -203,31 +197,6 @@ const tagMap = {
   '실내 매핑': 'Indoor Mapping',
   '제스처 인식': 'Gesture Recognition',
 };
-
-const priceEls = () => document.querySelectorAll('.card-price, .product-price, .sticky-bar-price-wrap');
-
-let countryIsKR = false;
-
-function applyPriceVisibility() {
-  priceEls().forEach(el => el.style.display = countryIsKR ? '' : 'none');
-}
-
-// Country detection: localStorage → geo-IP (independent of language)
-const savedCountry = localStorage.getItem('country');
-if (savedCountry) {
-  countryIsKR = savedCountry === 'KR';
-  applyPriceVisibility();
-} else {
-  fetch('https://ipapi.co/json/')
-    .then(r => r.json())
-    .then(data => {
-      const code = data.country_code || 'XX';
-      localStorage.setItem('country', code);
-      countryIsKR = code === 'KR';
-      applyPriceVisibility();
-    })
-    .catch(() => { applyPriceVisibility(); });
-}
 
 // `currentLang` is declared by index.html's inline script when present; on other
 // pages this assignment creates it as a global. i18n.js only ever writes it.

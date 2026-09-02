@@ -69,6 +69,7 @@
             '<button class="lang-option" data-lang="en">English</button>' +
           '</div>' +
         '</div>' +
+        '<a class="nav-cta-mobile" href="' + base + 'contact.html?src=nav">CONTACT</a>' +
         '<button class="nav-toggle" aria-label="메뉴"><span></span><span></span><span></span></button>' +
       '</div>' +
     '</nav>';
