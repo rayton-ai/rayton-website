@@ -31,3 +31,9 @@
   for = "/static/files/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache local video assets (large, rarely change)
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

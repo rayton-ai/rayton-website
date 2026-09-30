@@ -114,6 +114,7 @@ const specLabelMap = {
   '무게': 'Weight',
   '소비 전력': 'Power Consumption',
   '채널 수': 'Channels',
+  '정확도 / 정밀도': 'Accuracy / Precision',
   '인터페이스': 'Interface',
   '시간 동기화': 'Time Sync',
   '픽셀 수 (H×V)': 'Pixels (H×V)',
@@ -161,10 +162,10 @@ const descMap = {
     'Robin E1X Plus is the next-generation long-range LiDAR, elevating E1X performance to the next level. With 192-line unidirectional scanning and 0.1°×0.1° ultra-high resolution, it provides up to 250m detection range and generates 2,304,000 points per second.',
   '31mm×107mm×101mm의 초소형 폼팩터와 ~8W 저전력 설계로 차량 탑재 및 도로변 설치 모두에 최적화되어 있으며, Client SDK와 ROS/ROS2 드라이버를 지원합니다.':
     'The ultra-compact 31×107×101mm form factor and ~8W low-power design optimize it for both vehicle mounting and roadside installation. Supports Client SDK and ROS/ROS2 drivers.',
-  'Hummingbird 180는 Seyond의 초광각 솔리드 스테이트 LiDAR입니다. 50×25×26mm, 120g의 소형 폼팩터에 3W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 사용 가능합니다.':
-    'Hummingbird 180 is Seyond\'s ultra-wide-angle solid-state LiDAR. In a compact 50×25×26mm, 120g form factor with 3W ultra-low-power design, it operates even in space- and power-constrained environments.',
-  'USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.':
-    'A single USB Type-C cable handles both power supply and data transfer simultaneously. Optimized for precise indoor short-range sensing and small robots, drones, and smart devices.',
+  'Hummingbird HD1-180는 HD1 플랫폼 기반의 초광각 완전 솔리드 스테이트 LiDAR입니다. 180°×140°의 넓은 시야각으로, 근거리에서 넓은 영역을 한 번에 인지해야 하는 환경에 최적화되어 있습니다.':
+    'Hummingbird HD1-180 is a wide-FOV, fully solid-state LiDAR built on the HD1 platform. Its broad 180°×140° field of view is optimized for environments that need to perceive a wide area at close range in a single pass.',
+  '기계적 구동부 없는 전자식 스캐닝 설계로 내구성이 뛰어나며, -40°C~85°C의 넓은 동작 온도 범위와 IP67(본체)·IP69K(윈도우) 방수방진 등급으로 가혹한 환경에서도 안정적으로 동작합니다.':
+    'Its electronic scanning design with no moving parts delivers excellent durability, and a wide -40°C to 85°C operating range with IP67 (body) / IP69K (window) ingress protection ensures stable operation even in harsh environments.',
   'Hummingbird Mini는 Seyond의 초소형 완전 솔리드 스테이트 LiDAR입니다. 50×20×26mm, 60g의 극소형 폼팩터에 <2W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 유연하게 통합 가능합니다.':
     'Hummingbird Mini is Seyond\'s ultra-compact fully solid-state LiDAR. In an extremely small 50×20×26mm, 60g form factor with <2W ultra-low-power design, it integrates flexibly even in space- and power-constrained environments.',
   '모듈식 설계로 최대 180° 커버리지까지 확장 가능하며, USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.':
@@ -184,7 +185,6 @@ const calloutMap = {
   '조절 가능한 ROI 지원': { strong: 'Adjustable ROI Support', body: 'Flexibly configure the region of interest for precision long-range detection of small objects · ROS/ROS2 driver included' },
   '스캔 패턴 8종 실시간 전환 지원': { strong: '8 Scan Patterns with Real-time Switching', body: '26°/22°/21°/20° FOV, 1x/2x ROI, 3Hz low-speed mode and more operational modes available' },
   'E1X 대비 업그레이드 포인트': { strong: 'Key Upgrades over E1X', body: 'Scan lines 96→192 (2× improvement) · Vertical FOV expanded to 19.2° · Client SDK added' },
-  '최대 180° 커버리지': { strong: 'Up to 180° Coverage', body: '' },
   '모듈 확장으로 최대 180° 커버리지': { strong: 'Up to 180° Coverage via Module Expansion', body: 'Single unit: 65°×54° · Multi-module configuration: up to 180° wide-angle coverage' },
   '10cm 이하 초근접 사각지대': { strong: 'Near-zero 10 cm Blind Zone', body: 'Detects small, low objects right in front of the vehicle · strengthens side detection and low-speed maneuver safety' },
 };
