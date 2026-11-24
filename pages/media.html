@@ -21,7 +21,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Media – RAYTON Sensor Solutions</title>
-  <meta name="description" content="RAYTON Sensor Solutions 뉴스 및 영상 미디어 아카이브.">
+  <meta name="description" content="RAYTON Sensor Solutions Seyond LiDAR 제품·기술 영상 아카이브.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="../css/style.css">
@@ -44,69 +44,13 @@
   <section class="media-hero">
     <div class="media-hero-inner">
       <span class="section-label">MEDIA</span>
-      <h1>뉴스 & 영상</h1>
-      <p>Seyond LiDAR의 최신 뉴스와 제품 영상을 한 곳에서 만나보세요.</p>
-      <div class="media-tabs" id="media-tabs">
-        <span class="tab-slider"></span>
-        <button class="media-tab-btn active" data-tab="news">📰 뉴스</button>
-        <button class="media-tab-btn" data-tab="video">▶ 영상</button>
-      </div>
+      <h1>영상</h1>
+      <p>Seyond LiDAR의 제품·기술 영상을 한 곳에서 만나보세요.</p>
     </div>
   </section>
 
-  <!-- ===== NEWS PANEL ===== -->
-  <div class="media-panel active" id="panel-news">
-
-    <section class="featured-news-section">
-      <div class="container">
-        <article class="featured-news" data-category="company">
-          <div class="featured-news-visual">🚀</div>
-          <div class="featured-news-content">
-            <span class="news-cat">COMPANY · REBRANDING</span>
-            <h2>Breaking Boundaries: Innovusion Evolves into Seyond</h2>
-            <p class="news-excerpt">LiDAR 업계의 글로벌 리더 Innovusion이 Seyond로 브랜드를 새롭게 출범하며, 차세대 Directional LiDAR 기술을 기반으로 자율주행 · 로보틱스 · 스마트 인프라 시장 공략에 박차를 가합니다.</p>
-            <div class="featured-news-meta">
-              <span>📅 2025.03.20</span>
-              <span class="dot"></span>
-              <span>⏱️ 3분 읽기</span>
-            </div>
-            <a href="https://www.seyond.com/news" target="_blank" rel="noopener" class="btn btn-dark">전문 보기 →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="news-filter" id="news-filter">
-          <span class="news-filter-slider" id="news-filter-slider"></span>
-          <button class="news-filter-btn active" data-filter="all">전체</button>
-          <button class="news-filter-btn" data-filter="product">제품</button>
-          <button class="news-filter-btn" data-filter="partnership">파트너십</button>
-          <button class="news-filter-btn" data-filter="tech">기술</button>
-          <button class="news-filter-btn" data-filter="award">수상/인증</button>
-          <button class="news-filter-btn" data-filter="event">행사</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="news-section">
-      <div class="container">
-        <div class="news-section-head">
-          <div>
-            <span class="section-label">ALL NEWS</span>
-            <h2>전체 뉴스</h2>
-          </div>
-          <div class="news-count" id="news-count"></div>
-        </div>
-        <div class="news-grid" id="news-grid"></div>
-      </div>
-    </section>
-
-  </div>
-
   <!-- ===== VIDEO PANEL ===== -->
-  <div class="media-panel" id="panel-video">
+  <div class="media-panel active" id="panel-video">
 
     <div class="media-hero-inner" style="padding-bottom: 2rem;">
       <div class="featured-video" data-video-id="7u6n3oiyMUI" style="margin-top: 2rem;">
@@ -153,82 +97,6 @@
   <script src="../js/main.js"></script>
 
   <script>
-    // ===== TAB SWITCHER =====
-    const tabsEl = document.getElementById('media-tabs');
-    document.querySelectorAll('.media-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.media-tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.dataset.tab;
-        tabsEl.classList.toggle('tab-video', tab === 'video');
-        document.querySelectorAll('.media-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById('panel-' + tab).classList.add('active');
-      });
-    });
-
-    // ===== NEWS DATA =====
-    const NEWS = [
-      { title: 'Seyond to Deliver High-Performance LiDAR to Avikus for Autonomous Boat Technology', excerpt: 'Seyond가 현대중공업 자율운항 자회사 Avikus에 고성능 LiDAR를 공급, 자율운항 선박 기술 상용화에 박차를 가합니다.', date: '2025.03.20', category: 'partnership', icon: '🚢', gradient: 'linear-gradient(135deg, #1976d2, #42a5f5)' },
-      { title: 'Why Directional LiDAR is the Future of Robotics', excerpt: '회전형 대비 Directional(지향성) LiDAR가 로보틱스 분야에서 왜 미래 표준이 되는지 기술적 분석과 함께 소개합니다.', date: '2025.03.20', category: 'tech', icon: '🤖', gradient: 'linear-gradient(135deg, #5e35b1, #7e57c2)' },
-      { title: 'How Directional LiDAR Advances Security Applications: Part 2', excerpt: '보안 응용 분야에서 Directional LiDAR의 실제 배치 사례, 탐지 정확도, ROI 분석을 다룹니다 (2부).', date: '2025.03.20', category: 'tech', icon: '🔐', gradient: 'linear-gradient(135deg, #455a64, #78909c)' },
-      { title: 'Level Up Your LiDAR: Switch from Rotational to Directional with Seyond!', excerpt: '기존 회전형 LiDAR에서 Seyond의 Directional LiDAR로 전환해야 하는 이유와 마이그레이션 가이드를 제시합니다.', date: '2025.03.20', category: 'product', icon: '⚡', gradient: 'linear-gradient(135deg, #0f7067, #26a69a)' },
-      { title: 'How Directional LiDAR Advances Security Applications: Part 1', excerpt: '회전형 LiDAR의 한계와 Directional LiDAR가 보안·침입 감지 분야에 가져온 혁신을 소개합니다 (1부).', date: '2025.03.20', category: 'tech', icon: '🛡️', gradient: 'linear-gradient(135deg, #37474f, #546e7a)' },
-      { title: 'Transitioning from Rotational to Directional LiDAR', excerpt: '업계가 왜 회전형에서 지향성 LiDAR로 빠르게 이동하고 있는지, 기술 발전 관점에서 종합 분석합니다.', date: '2025.03.20', category: 'tech', icon: '🔄', gradient: 'linear-gradient(135deg, #6a1b9a, #8e24aa)' },
-      { title: 'Seyond to Expand LiDAR Solutions for Autonomous Vehicles with NVIDIA DriveWorks and Omniverse Integration', excerpt: 'NVIDIA DriveWorks 및 Omniverse와의 통합을 통해 자율주행 개발 생태계를 획기적으로 확장합니다.', date: '2025.03.20', category: 'partnership', icon: '🚗', gradient: 'linear-gradient(135deg, #2e7d32, #66bb6a)' },
-      { title: 'D2 Traffic Technologies Announces Strategic Partnership with Seyond to Drive Next-Generation Traffic Solutions', excerpt: 'D2 Traffic Technologies와 Seyond가 차세대 스마트 교통 솔루션 공동 개발·공급을 위해 전략적 파트너십을 체결했습니다.', date: '2025.03.20', category: 'partnership', icon: '🚦', gradient: 'linear-gradient(135deg, #d84315, #ff7043)' },
-      { title: 'Seyond and Wideye by AGC Collaborate to Launch Built-In Behind-Windshield LiDAR Solution', excerpt: 'Seyond와 AGC의 Wideye가 윈드실드 내장형 LiDAR 솔루션을 공동 출시, 차량 디자인 혁신에 기여합니다.', date: '2025.03.20', category: 'partnership', icon: '🪟', gradient: 'linear-gradient(135deg, #00838f, #26c6da)' },
-      { title: 'Seyond Wins Prestigious Tech.AD Europe Award 2023 for "FALCON" LiDAR in Perception & Sensing Category', excerpt: 'Seyond의 FALCON LiDAR가 Tech.AD Europe Award 2023 인지·센싱 부문을 수상하며 기술 리더십을 다시 한번 입증했습니다.', date: '2025.03.20', category: 'award', icon: '🏆', gradient: 'linear-gradient(135deg, #b8860b, #ffa726)' },
-      { title: 'Seyond Officially Passed ISO 26262:2018 Automotive Functional Safety Certification', excerpt: '자동차용 기능 안전 국제 표준 ISO 26262:2018 인증을 획득, 양산급 신뢰성을 공식적으로 검증받았습니다.', date: '2025.03.20', category: 'award', icon: '✅', gradient: 'linear-gradient(135deg, #558b2f, #9ccc65)' },
-      { title: 'Seyond to Provide Live Experiences of Industry-Leading LiDAR for Autonomous Driving at CES 2023', excerpt: 'CES 2023에서 업계 최고 수준의 Seyond LiDAR 실시간 데모를 선보이며 글로벌 관람객과 자동차 OEM의 주목을 받았습니다.', date: '2025.03.20', category: 'event', icon: '🎪', gradient: 'linear-gradient(135deg, #c2185b, #ec407a)' },
-      { title: 'Seyond Earlier Press: Innovusion Rebrand & Product Launches', excerpt: '과거 Innovusion 시절의 주요 언론 자료 및 제품 런칭 히스토리를 한눈에 확인하실 수 있습니다.', date: '2025.03.19', category: 'company', icon: '📰', gradient: 'linear-gradient(135deg, #3949ab, #5c6bc0)' }
-    ];
-    const categoryMap = {
-      product: { label: '제품', class: 'badge-product' },
-      partnership: { label: '파트너십', class: 'badge-partnership' },
-      tech: { label: '기술', class: 'badge-tech' },
-      award: { label: '수상/인증', class: 'badge-award' },
-      event: { label: '행사', class: 'badge-event' },
-      company: { label: '회사', class: 'badge-company' }
-    };
-    function renderNews(filter = 'all') {
-      const grid = document.getElementById('news-grid');
-      const filtered = filter === 'all' ? NEWS : NEWS.filter(n => n.category === filter);
-      document.getElementById('news-count').textContent = `총 ${filtered.length}개 소식`;
-      grid.innerHTML = filtered.map(n => {
-        const cat = categoryMap[n.category];
-        const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(n.title + ' Seyond')}`;
-        return `<a class="news-card" href="${searchUrl}" target="_blank" rel="noopener">
-          <div class="news-card-visual" style="background:${n.gradient}">${n.icon}</div>
-          <div class="news-card-body">
-            <span class="news-badge ${cat.class}">${cat.label}</span>
-            <h3>${n.title}</h3>
-            <p class="excerpt">${n.excerpt}</p>
-            <div class="news-card-footer">
-              <span class="news-date">${n.date}</span>
-              <span class="news-read-more">전문 보기 →</span>
-            </div>
-          </div>
-        </a>`;
-      }).join('');
-    }
-    const newsSlider = document.getElementById('news-filter-slider');
-    function moveNewsSlider(btn) {
-      newsSlider.style.left   = btn.offsetLeft + 'px';
-      newsSlider.style.top    = btn.offsetTop + 'px';
-      newsSlider.style.width  = btn.offsetWidth + 'px';
-      newsSlider.style.height = btn.offsetHeight + 'px';
-    }
-    document.querySelectorAll('.news-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.news-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        moveNewsSlider(btn);
-        renderNews(btn.dataset.filter);
-      });
-    });
-    renderNews();
-    moveNewsSlider(document.querySelector('.news-filter-btn.active'));
-
     // ===== VIDEO DATA =====
     const VIDEOS = [
       { id: 'kkRf2MVEQvM', category: 'product', title: 'Seyond LiDAR 제품 소개' },

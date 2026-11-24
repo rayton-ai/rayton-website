@@ -9,9 +9,9 @@ window.RAYTON_PRODUCTS = {
   'falcon-k2-ultra': { name: 'Falcon K2 Ultra',  family: 'falcon' },
   'robin-w':         { name: 'Robin W',          family: 'robin' },
   'robin-e1x-plus':  { name: 'Robin E1X Plus',   family: 'robin' },
-  'hummingbird-180':   { name: 'Hummingbird HD1-180', family: 'hummingbird' },
+  'hummingbird-180':   { name: 'Hummingbird W', family: 'hummingbird' },
   'hummingbird-mini':  { name: 'Hummingbird Mini',  family: 'hummingbird' },
-  'hummingbird-auto':  { name: 'Hummingbird HD1',   family: 'hummingbird' },
+  'hummingbird-auto':  { name: 'Hummingbird HD1-A', family: 'hummingbird' },
   'hummingbird-robot': { name: 'Hummingbird HD1-R', family: 'hummingbird' },
 };
 

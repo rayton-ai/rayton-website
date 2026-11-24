@@ -162,16 +162,16 @@ const descMap = {
     'Robin E1X Plus is the next-generation long-range LiDAR, elevating E1X performance to the next level. With 192-line unidirectional scanning and 0.1°×0.1° ultra-high resolution, it provides up to 250m detection range and generates 2,304,000 points per second.',
   '31mm×107mm×101mm의 초소형 폼팩터와 ~8W 저전력 설계로 차량 탑재 및 도로변 설치 모두에 최적화되어 있으며, Client SDK와 ROS/ROS2 드라이버를 지원합니다.':
     'The ultra-compact 31×107×101mm form factor and ~8W low-power design optimize it for both vehicle mounting and roadside installation. Supports Client SDK and ROS/ROS2 drivers.',
-  'Hummingbird HD1-180는 HD1 플랫폼 기반의 초광각 완전 솔리드 스테이트 LiDAR입니다. 180°×140°의 넓은 시야각으로, 근거리에서 넓은 영역을 한 번에 인지해야 하는 환경에 최적화되어 있습니다.':
-    'Hummingbird HD1-180 is a wide-FOV, fully solid-state LiDAR built on the HD1 platform. Its broad 180°×140° field of view is optimized for environments that need to perceive a wide area at close range in a single pass.',
+  'Hummingbird W는 HD1 플랫폼 기반의 초광각 완전 솔리드 스테이트 LiDAR입니다. 180°×140°의 넓은 시야각으로, 근거리에서 넓은 영역을 한 번에 인지해야 하는 환경에 최적화되어 있습니다.':
+    'Hummingbird W is a wide-FOV, fully solid-state LiDAR built on the HD1 platform. Its broad 180°×140° field of view is optimized for environments that need to perceive a wide area at close range in a single pass.',
   '기계적 구동부 없는 전자식 스캐닝 설계로 내구성이 뛰어나며, -40°C~85°C의 넓은 동작 온도 범위와 IP67(본체)·IP69K(윈도우) 방수방진 등급으로 가혹한 환경에서도 안정적으로 동작합니다.':
     'Its electronic scanning design with no moving parts delivers excellent durability, and a wide -40°C to 85°C operating range with IP67 (body) / IP69K (window) ingress protection ensures stable operation even in harsh environments.',
   'Hummingbird Mini는 Seyond의 초소형 완전 솔리드 스테이트 LiDAR입니다. 50×20×26mm, 60g의 극소형 폼팩터에 <2W 초저전력 설계로, 공간과 전력이 제한된 환경에서도 유연하게 통합 가능합니다.':
     'Hummingbird Mini is Seyond\'s ultra-compact fully solid-state LiDAR. In an extremely small 50×20×26mm, 60g form factor with <2W ultra-low-power design, it integrates flexibly even in space- and power-constrained environments.',
   '모듈식 설계로 최대 180° 커버리지까지 확장 가능하며, USB Type-C 단일 케이블로 전원 공급 및 데이터 전송을 동시에 처리합니다. 실내 근거리 정밀 감지와 소형 로봇·드론·스마트 기기에 최적화된 제품입니다.':
     'Its modular design enables expansion up to 180° coverage, while a single USB Type-C cable handles both power and data transfer. Optimized for precise indoor short-range sensing and small robots, drones, and smart devices.',
-  'Hummingbird HD1은 자동차 OEM을 위한 완전 솔리드 스테이트 LiDAR입니다. 혁신적인 전자 스캐닝 설계로 기계적 부품 없이 뛰어난 내구성과 신뢰성을 보장하며, -40°C~85°C 광범위 동작 온도를 지원합니다.':
-    'Hummingbird HD1 is a fully solid-state LiDAR for automotive OEMs. Its innovative electronic scanning design ensures exceptional durability and reliability without mechanical components, supporting a wide operating temperature range of -40°C to 85°C.',
+  'Hummingbird HD1-A는 자동차 OEM을 위한 완전 솔리드 스테이트 LiDAR입니다. 혁신적인 전자 스캐닝 설계로 기계적 부품 없이 뛰어난 내구성과 신뢰성을 보장하며, -40°C~85°C 광범위 동작 온도를 지원합니다.':
+    'Hummingbird HD1-A is a fully solid-state LiDAR for automotive OEMs. Its innovative electronic scanning design ensures exceptional durability and reliability without mechanical components, supporting a wide operating temperature range of -40°C to 85°C.',
   '140°×100° 초광각 시야각과 0.55°×0.52° 고해상도로 도킹, 주차 보조, 보행자 감지 등 고밀도 환경에서의 근거리 정밀 3D 인지를 실현합니다.':
     'With a 140°×100° ultra-wide FOV and 0.55°×0.52° high resolution, it enables precise short-range 3D perception in dense environments — from docking and parking assistance to pedestrian detection.',
   'Hummingbird HD1-R은 로봇(AMR/AGV) 전용으로 설계된 완전 솔리드 스테이트 LiDAR입니다. 37×92×45mm의 초소형 폼팩터로 다양한 로봇 플랫폼에 유연하게 통합 가능합니다.':
