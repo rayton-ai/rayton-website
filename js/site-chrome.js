@@ -24,9 +24,7 @@
       ] },
     { label: 'SOFTWARE',     href: base + 'pages/software.html',     match: ['software.html'] },
     { label: 'APPLICATIONS', href: base + 'pages/applications.html', match: ['applications.html'] },
-    { label: 'DEVELOPER',    href: base + 'pages/developer.html',    match: ['developer.html'] },
     { label: 'MEDIA',        href: base + 'pages/media.html',        match: ['media.html', 'news.html', 'video.html'] },
-    { label: 'FAQ',          href: base + 'pages/faq.html',          match: ['faq.html'] },
     { label: 'CONTACT',      href: base + 'contact.html?src=nav',     match: ['contact.html', 'contact-thanks.html'], cta: true }
   ];
 
@@ -90,7 +88,6 @@
           '</ul></div>' +
           '<div><h4>Company</h4><ul>' +
             '<li><a href="' + base + 'pages/applications.html">Applications</a></li>' +
-            '<li><a href="' + base + 'pages/developer.html">Developer</a></li>' +
             '<li><a href="' + base + 'pages/media.html">Media</a></li>' +
           '</ul></div>' +
           '<div><h4>Contact</h4><ul>' +
