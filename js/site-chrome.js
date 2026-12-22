@@ -166,9 +166,33 @@
     }
   }
 
+  // --- Fit "Sensor Solutions" to the exact width of "RAYTON" ------------
+  // Solves letter-spacing so the visible glyph widths match (each element's
+  // trailing letter-spacing is excluded from the comparison).
+  function fitLogoSub() {
+    document.querySelectorAll('.nav-logo, .footer-brand').forEach(function (box) {
+      var main = box.querySelector('.logo-text');
+      var sub = box.querySelector('.logo-sub');
+      if (!main || !sub || !sub.offsetWidth) return;
+      sub.style.letterSpacing = '0px';
+      var mainLs = parseFloat(getComputedStyle(main).letterSpacing) || 0;
+      var target = main.getBoundingClientRect().width - mainLs;
+      var base = sub.getBoundingClientRect().width;
+      var n = sub.textContent.length;
+      if (n > 1) sub.style.letterSpacing = ((target - base) / (n - 1)) + 'px';
+    });
+  }
+
+  function initLogoFit() {
+    fitLogoSub();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogoSub);
+    window.addEventListener('resize', fitLogoSub);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectFooter);
+    document.addEventListener('DOMContentLoaded', function () { injectFooter(); initLogoFit(); });
   } else {
     injectFooter();
+    initLogoFit();
   }
 })();

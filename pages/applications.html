@@ -21,11 +21,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>적용분야 – RAYTON Sensor Solutions</title>
-  <meta name="description" content="Seyond LiDAR 적용분야 - Automotive, ITS, Highways, Ports, Railway, Maritime 등 다양한 산업 솔루션.">
+  <meta name="description" content="Seyond LiDAR 적용 사례: 교차로 신호 제어, 도로·톨게이트 차종 분류, 항만 크레인, 시설 경계 보안, 물류 로봇.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/applications.css">
   <script defer src="../js/products.js"></script>
   <script defer src="../js/i18n.js"></script>
 </head>
@@ -44,125 +45,201 @@
     <h1>적용 분야</h1>
   </div>
 
-  <!-- Major Applications Grid -->
-  <section>
+  <section class="app-section">
     <div class="container">
-      <div style="text-align:center;" class="fade-in">
-        <h2 class="section-title">Major Applications</h2>
-        <p class="section-desc">Seyond LiDAR는 자동차부터 항만까지, 다양한 산업 분야에서 안전과 효율을 극대화합니다.</p>
-      </div>
+      <p class="app-intro fade-in">Seyond LiDAR가 실제로 가장 많이 쓰이는 다섯 가지 현장입니다.</p>
 
-      <div class="content-grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));">
-
-        <!-- Automotive -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🚗</div>
-          <div class="content-card-body">
-            <h3>Automotive</h3>
-            <p>자율주행 Level 3를 위한 1,550nm Falcon series LiDAR를 통해 500m 이상의 초장거리 감지를 구현하여, 안전한 자율주행 환경을 제공합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Hummingbird HD1-A</span></div>
-          </div>
-        </div>
+      <div class="app-list">
 
         <!-- Intersection -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🔀</div>
-          <div class="content-card-body">
-            <h3>Intersection</h3>
-            <p>교차로의 차량, 보행자, 자전거 등을 실시간으로 감지하고 추적하여 지능형 교통 시스템(ITS)의 핵심 인프라를 구성합니다. SIMPL 플랫폼과 연계 시 99%의 차량 감지 정확도를 달성합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">SIMPL ITS</span></div>
+        <article class="app-row fade-in">
+          <div class="app-fig">
+            <svg viewBox="0 0 400 260" role="img" aria-label="교차로 양 대각선에 설치된 LiDAR 2대가 차량과 보행자를 감지하는 모습">
+              <rect class="g-road" x="0" y="100" width="400" height="60"/>
+              <rect class="g-road" x="170" y="0" width="60" height="260"/>
+              <line class="g-dash" x1="0" y1="130" x2="150" y2="130"/>
+              <line class="g-dash" x1="230" y1="130" x2="400" y2="130"/>
+              <line class="g-dash" x1="200" y1="0" x2="200" y2="100"/>
+              <line class="g-dash" x1="200" y1="160" x2="200" y2="260"/>
+              <g class="g-zebra">
+                <rect x="153" y="104" width="12" height="5"/><rect x="153" y="113" width="12" height="5"/>
+                <rect x="153" y="122" width="12" height="5"/><rect x="153" y="131" width="12" height="5"/>
+                <rect x="153" y="140" width="12" height="5"/><rect x="153" y="149" width="12" height="5"/>
+              </g>
+              <path class="g-fan" d="M165 95 L385 95 A220 220 0 0 1 165 315 Z"/>
+              <path class="g-fan" d="M235 165 L15 165 A220 220 0 0 1 235 -55 Z"/>
+              <rect class="g-solid" x="60" y="137" width="34" height="16" rx="4"/>
+              <rect class="g-solid" x="300" y="107" width="34" height="16" rx="4"/>
+              <rect class="g-solid" x="207" y="28" width="16" height="34" rx="4"/>
+              <rect class="g-solid" x="177" y="200" width="16" height="34" rx="4"/>
+              <circle class="g-dark" cx="159" cy="118" r="5"/>
+              <circle class="g-mark" cx="159" cy="118" r="12"/>
+              <rect class="g-sensor" x="158" y="88" width="14" height="14" rx="3"/>
+              <rect class="g-sensor" x="228" y="158" width="14" height="14" rx="3"/>
+            </svg>
           </div>
-        </div>
+          <div class="app-text">
+            <span class="app-en">INTERSECTION</span>
+            <h3>교차로</h3>
+            <p>교차로 대각선 양쪽에 Falcon을 1대씩 달면 정지선에서 100m 안쪽의 차량, 보행자, 자전거를 모두 감지합니다. SIMPL ITS가 이 정보를 신호 제어기로 보내 실제로 기다리는 차량과 보행자에 맞춰 신호를 바꿉니다. 도로를 파서 루프 검지기를 묻을 필요가 없습니다.</p>
+            <div class="app-tags">
+              <a href="../products/falcon.html">Falcon</a>
+              <a href="software.html">SIMPL ITS</a>
+            </div>
+          </div>
+        </article>
 
-        <!-- Highways -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🛣️</div>
-          <div class="content-card-body">
-            <h3>Highways</h3>
-            <p>고속도로 구간의 차량 흐름을 모니터링하고, 사고 감지 및 교통량 분석을 통해 도로 안전성과 운영 효율을 향상시킵니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin E1X</span></div>
+        <!-- Highway & Tolling -->
+        <article class="app-row fade-in">
+          <div class="app-fig">
+            <svg viewBox="0 0 400 260" role="img" aria-label="도로 위 갠트리에 설치된 LiDAR가 지나가는 트럭의 길이와 높이를 측정하는 모습">
+              <rect class="g-road" x="20" y="220" width="360" height="10"/>
+              <line class="g-line" x1="20" y1="220" x2="380" y2="220"/>
+              <line class="g-line" x1="60" y1="220" x2="60" y2="46"/>
+              <line class="g-line" x1="340" y1="220" x2="340" y2="46"/>
+              <rect class="g-solid" x="52" y="34" width="296" height="12" rx="2"/>
+              <path class="g-fan" d="M200 56 L118 218 L282 218 Z"/>
+              <rect class="g-solid" x="176" y="140" width="110" height="64" rx="2"/>
+              <rect class="g-solid" x="148" y="166" width="28" height="38" rx="4"/>
+              <circle class="g-solid" cx="166" cy="208" r="9"/>
+              <circle class="g-solid" cx="204" cy="208" r="9"/>
+              <circle class="g-solid" cx="264" cy="208" r="9"/>
+              <rect class="g-sensor" x="192" y="46" width="16" height="11" rx="2"/>
+            </svg>
           </div>
-        </div>
+          <div class="app-text">
+            <span class="app-en">HIGHWAY &amp; TOLLING</span>
+            <h3>도로 · 톨게이트</h3>
+            <p>도로 위 갠트리에 설치한 LiDAR가 지나가는 차량의 길이, 폭, 높이를 재서 차종을 나눕니다. 이 데이터로 통행료를 부과하고 높이·크기 초과 차량을 걸러낼 수 있습니다. 사고나 역주행, 갓길 정차 차량도 함께 감지합니다.</p>
+            <div class="app-tags">
+              <a href="../products/falcon.html">Falcon</a>
+              <a href="../products/robin.html?v=e1x">Robin E1X Plus</a>
+              <span>SIMPL-Tolling</span>
+            </div>
+          </div>
+        </article>
 
-        <!-- Vehicle Overlimit -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">⚖️</div>
-          <div class="content-card-body">
-            <h3>Vehicle Overlimit</h3>
-            <p>차량의 크기와 적재량을 비접촉 방식으로 정밀하게 측정하여 과적 차량을 자동 감지하고, 도로 인프라 보호에 기여합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span></div>
+        <!-- Port -->
+        <article class="app-row fade-in">
+          <div class="app-fig">
+            <svg viewBox="0 0 400 260" role="img" aria-label="항만 크레인에 설치된 LiDAR가 선박 위 컨테이너와 하부 트럭 위치를 측정하는 모습">
+              <rect class="g-water" x="0" y="226" width="130" height="34"/>
+              <line class="g-line" x1="130" y1="226" x2="400" y2="226"/>
+              <path class="g-solid" d="M10 198 L130 198 L118 226 L22 226 Z"/>
+              <rect class="g-soft" x="24" y="176" width="30" height="22"/>
+              <rect class="g-soft" x="56" y="176" width="30" height="22"/>
+              <rect class="g-soft" x="88" y="176" width="30" height="22"/>
+              <rect class="g-soft" x="40" y="154" width="30" height="22"/>
+              <path class="g-fan" d="M90 73 L26 198 L128 198 Z"/>
+              <line class="g-line" x1="160" y1="226" x2="160" y2="62"/>
+              <line class="g-line" x1="240" y1="226" x2="240" y2="62"/>
+              <line class="g-line" x1="160" y1="140" x2="240" y2="140"/>
+              <rect class="g-solid" x="20" y="50" width="280" height="12" rx="2"/>
+              <rect class="g-solid" x="170" y="194" width="62" height="18" rx="2"/>
+              <rect class="g-solid" x="232" y="198" width="16" height="14" rx="3"/>
+              <circle class="g-solid" cx="182" cy="216" r="6"/>
+              <circle class="g-solid" cx="238" cy="216" r="6"/>
+              <rect class="g-soft" x="280" y="204" width="34" height="22"/>
+              <rect class="g-soft" x="316" y="204" width="34" height="22"/>
+              <rect class="g-soft" x="352" y="204" width="34" height="22"/>
+              <rect class="g-soft" x="298" y="182" width="34" height="22"/>
+              <rect class="g-sensor" x="82" y="62" width="16" height="11" rx="2"/>
+            </svg>
           </div>
-        </div>
+          <div class="app-text">
+            <span class="app-en">PORT</span>
+            <h3>항만</h3>
+            <p>컨테이너 크레인과 야드 장비에 LiDAR를 달아 컨테이너와 트럭의 위치를 3D로 측정합니다. 크레인 충돌 방지, 컨테이너 적재 위치 확인, 트럭 정차 위치 안내에 쓰입니다. 야간이나 비 오는 날에도 측정이 끊기지 않습니다.</p>
+            <div class="app-tags">
+              <a href="../products/falcon.html">Falcon</a>
+              <a href="../products/robin.html?v=e1x">Robin E1X Plus</a>
+            </div>
+          </div>
+        </article>
 
-        <!-- Railway -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🚂</div>
-          <div class="content-card-body">
-            <h3>Railway</h3>
-            <p>철도 구간의 장애물 감지, 선로 침입 탐지 등 전통적인 물리적 보안 조치를 보완하여 철도 안전성을 한 단계 높입니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin W</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">SIMPL ID</span></div>
+        <!-- Perimeter Security -->
+        <article class="app-row fade-in">
+          <div class="app-fig">
+            <svg viewBox="0 0 400 260" role="img" aria-label="시설 외곽 펜스를 따라 설치된 LiDAR가 침입자를 감지하고 나무는 무시하는 모습">
+              <rect class="g-zone" x="60" y="30" width="290" height="200" rx="6"/>
+              <rect class="g-fence" x="60" y="30" width="290" height="200" rx="6"/>
+              <rect class="g-soft g-edge" x="150" y="85" width="110" height="80" rx="4"/>
+              <line class="g-line" x1="150" y1="115" x2="260" y2="115"/>
+              <circle class="g-soft g-edge" cx="28" cy="150" r="13"/>
+              <circle class="g-soft g-edge" cx="380" cy="115" r="11"/>
+              <circle class="g-soft g-edge" cx="22" cy="60" r="9"/>
+              <circle class="g-dark" cx="232" cy="22" r="5"/>
+              <line class="g-line" x1="232" y1="27" x2="232" y2="42"/>
+              <line class="g-line" x1="232" y1="42" x2="226" y2="52"/>
+              <line class="g-line" x1="232" y1="42" x2="238" y2="52"/>
+              <circle class="g-mark" cx="232" cy="36" r="20"/>
+              <rect class="g-sensor" x="53" y="23" width="14" height="14" rx="3"/>
+              <rect class="g-sensor" x="343" y="223" width="14" height="14" rx="3"/>
+            </svg>
           </div>
-        </div>
-
-        <!-- Ports -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🏗️</div>
-          <div class="content-card-body">
-            <h3>Ports</h3>
-            <p>고성능 이미지 등급 LiDAR를 기반으로 24시간 전천후 고정밀 화물 스캔 및 컨테이너 위치 지정을 통해 항만 운영 효율을 극대화합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin E1X</span></div>
+          <div class="app-text">
+            <span class="app-en">PERIMETER SECURITY</span>
+            <h3>시설 경계 보안</h3>
+            <p>발전소, 공항, 철도 선로처럼 지켜야 할 외곽선이 긴 시설에 씁니다. 물체의 크기와 움직임을 3D로 재서 사람, 차량, 동물을 구분하기 때문에 흔들리는 나무나 그림자 때문에 생기는 오경보가 적습니다. 영상이 아니라 점 데이터라 개인을 알아볼 수 있는 정보도 남지 않습니다.</p>
+            <div class="app-tags">
+              <a href="../products/falcon.html">Falcon</a>
+              <a href="../products/robin.html?v=w">Robin W</a>
+              <a href="software.html">SIMPL ID</a>
+            </div>
           </div>
-        </div>
-
-        <!-- Maritime -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">🚢</div>
-          <div class="content-card-body">
-            <h3>Maritime</h3>
-            <p>선박 및 해양 환경에서의 장애물 감지, 안전 항해 지원 등 해양 산업의 디지털 전환을 위한 핵심 센서 기술을 제공합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin W</span></div>
-          </div>
-        </div>
-
-        <!-- Mining -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">⛏️</div>
-          <div class="content-card-body">
-            <h3>Mining</h3>
-            <p>광산 현장의 무인 운반, 지형 매핑, 안전 구역 모니터링 등 열악한 환경에서도 안정적인 3D 센싱 데이터를 제공합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin W</span></div>
-          </div>
-        </div>
-
-        <!-- Security & Crowd Analytics -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">&#x1F6E1;</div>
-          <div class="content-card-body">
-            <h3>Security & Crowd Analytics</h3>
-            <p>주요 시설 경계 보안, 침입 감지, 군중 분석 등 생체 데이터 수집 없이 정밀한 3D 감시를 실현합니다. Dynamic ROI 기능으로 관심 영역을 동적으로 조정하여 오경보를 최소화합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Falcon K</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">SIMPL ID</span></div>
-          </div>
-        </div>
+        </article>
 
         <!-- Robotics -->
-        <div class="content-card fade-in">
-          <div class="content-card-img" style="font-size:3rem;">&#x1F916;</div>
-          <div class="content-card-body">
-            <h3>Robotics</h3>
-            <p>AMR/AGV 등 자율 로봇 플랫폼에 최적화된 초소형 솔리드 스테이트 LiDAR로, 140°×100° 초광각 3D 인지를 통해 안전한 자율 내비게이션을 지원합니다.</p>
-            <div style="margin-top:0.75rem;"><span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Hummingbird HD1-R</span> <span style="background:rgba(78,205,196,0.1);color:var(--accent);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;">Robin W</span></div>
+        <article class="app-row fade-in">
+          <div class="app-fig">
+            <svg viewBox="0 0 400 260" role="img" aria-label="이동 로봇 앞에 장착된 LiDAR가 앞에 있는 사람과 바닥 장애물을 감지하는 모습">
+              <line class="g-line" x1="10" y1="220" x2="390" y2="220"/>
+              <rect class="g-line" x="342" y="56" width="46" height="164"/>
+              <line class="g-line" x1="342" y1="98" x2="388" y2="98"/>
+              <line class="g-line" x1="342" y1="140" x2="388" y2="140"/>
+              <line class="g-line" x1="342" y1="180" x2="388" y2="180"/>
+              <path class="g-fan" d="M142 188 L330 66 L330 220 L150 220 Z"/>
+              <rect class="g-solid" x="36" y="178" width="100" height="30" rx="6"/>
+              <line class="g-line" x1="50" y1="178" x2="50" y2="170"/>
+              <line class="g-line" x1="122" y1="178" x2="122" y2="170"/>
+              <line class="g-line" x1="46" y1="170" x2="126" y2="170"/>
+              <circle class="g-solid" cx="58" cy="212" r="7"/>
+              <circle class="g-solid" cx="114" cy="212" r="7"/>
+              <circle class="g-line" cx="268" cy="114" r="9"/>
+              <line class="g-line" x1="268" y1="123" x2="268" y2="174"/>
+              <line class="g-line" x1="268" y1="138" x2="256" y2="160"/>
+              <line class="g-line" x1="268" y1="138" x2="280" y2="160"/>
+              <line class="g-line" x1="268" y1="174" x2="258" y2="218"/>
+              <line class="g-line" x1="268" y1="174" x2="278" y2="218"/>
+              <rect class="g-mark" x="244" y="96" width="48" height="128" rx="8"/>
+              <rect class="g-solid" x="196" y="198" width="24" height="22" rx="2"/>
+              <rect class="g-mark" x="190" y="192" width="36" height="32" rx="6"/>
+              <rect class="g-sensor" x="132" y="182" width="12" height="13" rx="3"/>
+            </svg>
           </div>
-        </div>
+          <div class="app-text">
+            <span class="app-en">ROBOTICS</span>
+            <h3>로보틱스</h3>
+            <p>물류센터와 공장을 다니는 AMR·AGV의 앞쪽에 다는 소형 LiDAR입니다. 가로 140°, 세로 100°의 넓은 범위를 한 번에 보기 때문에 바로 앞의 사람이나 바닥에 놓인 낮은 물건까지 감지해 멈추거나 피해 갑니다. 소비 전력이 6W 이하라 배터리로 움직이는 로봇에 부담이 적습니다.</p>
+            <div class="app-tags">
+              <a href="../products/hummingbird.html?v=hd1r">Hummingbird HD1-R</a>
+              <a href="../products/robin.html?v=w">Robin W</a>
+            </div>
+          </div>
+        </article>
 
       </div>
+
+      <p class="app-more fade-in">이 밖에 자율주행차, 광산, 선박에도 쓰입니다. 다른 현장 적용이 궁금하시면 문의해 주세요.</p>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="cta-section">
     <div class="container fade-in">
-      <h2>맞춤형 LiDAR 솔루션이 필요하신가요?</h2>
-      <p>귀사의 산업 환경에 최적화된 Seyond LiDAR 솔루션을 제안해 드립니다.</p>
+      <h2>현장에 맞는 구성을 알려드립니다</h2>
+      <p>설치할 장소와 감지하려는 대상을 알려주시면 맞는 센서와 수량을 제안드립니다.</p>
+      <a href="../contact.html?src=applications" class="btn btn-primary">문의하기</a>
     </div>
   </section>
 

@@ -23,7 +23,7 @@
   --border: #e0e0e0;
   --shadow: 0 2px 20px rgba(0,0,0,0.08);
   --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
-  --radius: 12px;
+  --radius: 0;
   --transition: all 0.3s ease;
   --font-main: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
   --font-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
@@ -129,6 +129,9 @@ section {
 }
 
 .nav-logo .logo-text {
+  display: block;
+  width: max-content;
+  line-height: 1;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--text-white);
@@ -136,12 +139,15 @@ section {
 }
 
 .nav-logo .logo-sub {
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   color: var(--accent);
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   display: block;
-  margin-top: -4px;
+  width: max-content;
+  white-space: nowrap;
+  line-height: 1;
+  margin-top: 2px;
 }
 
 .nav-links {
@@ -156,7 +162,7 @@ section {
   font-weight: 500;
   letter-spacing: 0.5px;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: 0;
   transition: var(--transition);
 }
 
@@ -231,7 +237,8 @@ section {
   color: var(--primary);
   font-weight: 700;
   padding: 0.5rem 1.4rem;
-  border-radius: 999px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(78, 205, 196, 0.12);
   margin-left: 0.4rem;
 }
 .nav-links a.nav-cta:hover,
@@ -251,7 +258,8 @@ section {
   font-size: 0.78rem;
   letter-spacing: 0.3px;
   padding: 0.42rem 0.95rem;
-  border-radius: 999px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(78, 205, 196, 0.12);
   white-space: nowrap;
 }
 .nav-cta-mobile:hover { background: var(--accent-hover); color: var(--primary); }
@@ -287,7 +295,7 @@ section {
   background: rgba(10, 26, 18, 0.98);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: 0 12px 32px rgba(0,0,0,0.35);
   z-index: 1100;
 }
@@ -298,7 +306,7 @@ section {
 .nav-dropdown a {
   display: block;
   padding: 0.6rem 0.9rem;
-  border-radius: 6px;
+  border-radius: 0;
   color: rgba(255,255,255,0.75);
   font-size: 0.85rem;
   font-weight: 500;
@@ -336,7 +344,7 @@ section {
   gap: 0.3rem;
   background: none;
   border: 1.5px solid rgba(255,255,255,0.4);
-  border-radius: 20px;
+  border-radius: 0;
   padding: 0.28rem 0.65rem;
   font-size: 0.78rem;
   font-weight: 700;
@@ -353,7 +361,7 @@ section {
   right: 0;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
   overflow: hidden;
   min-width: 110px;
@@ -443,7 +451,7 @@ section {
   padding: 0.85rem 2rem;
   font-size: 0.9rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 0;
   border: none;
   cursor: pointer;
   transition: var(--transition);
@@ -521,7 +529,7 @@ section {
 .stat-card {
   background: var(--bg);
   padding: 1.5rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   box-shadow: var(--shadow);
 }
 
@@ -547,7 +555,7 @@ section {
 
 .product-card {
   background: var(--bg);
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: var(--transition);
@@ -608,7 +616,7 @@ section {
   width: 160px;
   height: 100px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -671,7 +679,7 @@ section {
 .app-card {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 2rem 1.5rem;
   text-align: center;
   transition: var(--transition);
@@ -688,7 +696,7 @@ section {
   height: 56px;
   margin: 0 auto 1rem;
   background: rgba(78, 205, 196, 0.1);
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -737,20 +745,25 @@ section {
 }
 
 .footer-brand .logo-text {
+  width: max-content;
+  line-height: 1;
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-white);
   letter-spacing: 2px;
-  margin-bottom: 0.25rem;
+  margin-bottom: 2px;
 }
 
 .footer-brand .logo-sub {
-  font-size: 0.65rem;
+  font-size: 0.5rem;
   color: var(--accent);
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   margin-bottom: 1rem;
   display: block;
+  width: max-content;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .footer-brand p {
@@ -829,7 +842,7 @@ section {
 
 .contact-info-card {
   background: var(--bg-light);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 2.5rem;
   align-self: start;
 }
@@ -849,7 +862,7 @@ section {
   width: 40px;
   height: 40px;
   background: rgba(78, 205, 196, 0.1);
-  border-radius: 10px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -885,7 +898,7 @@ section {
   width: 100%;
   padding: 0.85rem 1rem;
   border: 1.5px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   font-family: var(--font-main);
   font-size: 0.95rem;
   transition: var(--transition);
@@ -944,7 +957,7 @@ section {
 
 .content-card {
   background: var(--bg);
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
@@ -996,7 +1009,7 @@ section {
 
 .dev-card {
   background: var(--bg-light);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 2rem;
   border: 1px solid var(--border);
   transition: var(--transition);
@@ -1011,7 +1024,7 @@ section {
   width: 48px;
   height: 48px;
   background: rgba(78, 205, 196, 0.1);
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1034,7 +1047,7 @@ section {
   padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 0;
   box-shadow: var(--shadow-lg);
 }
 
@@ -1108,7 +1121,7 @@ section {
   background: var(--accent);
   color: var(--primary);
   border: none;
-  border-radius: 50%;
+  border-radius: 0;
   cursor: pointer;
   font-size: 1.2rem;
   font-weight: 700;

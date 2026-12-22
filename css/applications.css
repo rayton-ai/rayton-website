@@ -1,0 +1,90 @@
+/* ===== APPLICATIONS PAGE ===== */
+.app-section { padding: 4.5rem 0 5rem; background: var(--bg); }
+.app-intro {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.app-list { display: flex; flex-direction: column; gap: 4.5rem; }
+.app-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.app-row:nth-child(even) .app-fig { order: 2; }
+
+.app-fig {
+  background: #f2f5f4;
+  border-radius: 0;
+  padding: 1.75rem;
+}
+.app-fig svg { display: block; width: 100%; height: auto; }
+
+.app-en {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #1a8a82;
+  margin-bottom: 0.4rem;
+}
+.app-text h3 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 0.9rem;
+}
+.app-text p {
+  color: var(--text-light);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  max-width: 34rem;
+}
+.app-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.app-tags a,
+.app-tags span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0;
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+.app-tags a:hover { border-color: var(--accent); color: #1a8a82; }
+
+.app-more {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.92rem;
+}
+
+.cta-section .btn { margin-top: 0.5rem; }
+
+/* Illustration primitives (shared 2D style) */
+.g-road  { fill: #dfe6e3; }
+.g-water { fill: #d3e6e3; }
+.g-soft  { fill: #c9d6d1; }
+.g-edge  { stroke: var(--primary); stroke-width: 1.4; }
+.g-dark  { fill: var(--primary); }
+.g-line  { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.g-solid { fill: #fff; stroke: var(--primary); stroke-width: 1.6; stroke-linejoin: round; }
+.g-dash  { stroke: #fff; stroke-width: 2; stroke-dasharray: 10 8; }
+.g-zebra rect { fill: #fff; }
+.g-fan   { fill: rgba(78, 205, 196, 0.26); }
+.g-zone  { fill: rgba(78, 205, 196, 0.18); }
+.g-fence { fill: none; stroke: var(--primary); stroke-width: 1.6; }
+.g-sensor{ fill: var(--accent); stroke: var(--primary); stroke-width: 1.6; }
+.g-mark  { fill: none; stroke: #1a8a82; stroke-width: 2; }
+
+@media (max-width: 860px) {
+  .app-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .app-row:nth-child(even) .app-fig { order: 0; }
+  .app-list { gap: 3.5rem; }
+  .app-fig { padding: 1.25rem; }
+  .app-text h3 { font-size: 1.35rem; }
+}

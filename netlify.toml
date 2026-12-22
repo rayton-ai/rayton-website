@@ -6,14 +6,7 @@
   publish = "."
   command = ""
 
-# Redirect admin path (optional but clean)
-[[redirects]]
-  from = "/admin"
-  to = "/admin/"
-  status = 301
-
-# Closed pages (Developer downloads, FAQ) -> home.
-# Files are kept in the repo; delete these rules to reopen them.
+# Removed Developer download pages: send old links to home.
 [[redirects]]
   from = "/pages/developer.html"
   to = "/"
@@ -26,6 +19,7 @@
   status = 301
   force = true
 
+# Closed FAQ page (file kept in the repo; delete this rule to reopen it).
 [[redirects]]
   from = "/pages/faq.html"
   to = "/"
@@ -45,12 +39,6 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-# Cache the /static/files downloads (they rarely change)
-[[headers]]
-  for = "/static/files/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
 
 # Cache local video assets (large, rarely change)
 [[headers]]

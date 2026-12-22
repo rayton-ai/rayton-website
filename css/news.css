@@ -46,7 +46,7 @@
   gap: 3rem;
   align-items: center;
   background: linear-gradient(135deg, #f5f9f7 0%, #e6f0eb 100%);
-  border-radius: 20px;
+  border-radius: 0;
   overflow: hidden;
   padding: 3rem;
   position: relative;
@@ -59,7 +59,7 @@
   background: #1a4c33;
   color: #4ecdc4;
   padding: 0.35rem 0.85rem;
-  border-radius: 50px;
+  border-radius: 0;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -67,7 +67,7 @@
 .featured-news-visual {
   aspect-ratio: 4/3;
   background: linear-gradient(135deg, #1a4c33 0%, #2d7a4f 100%);
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,7 +101,7 @@
   margin-bottom: 1.5rem;
 }
 .featured-news-meta .dot {
-  width: 4px; height: 4px; background: var(--text-light); border-radius: 50%;
+  width: 4px; height: 4px; background: var(--text-light); border-radius: 0;
 }
 
 /* Filter */
@@ -111,7 +111,7 @@
   flex-wrap: wrap;
   padding: 0.5rem;
   background: #f5f7f6;
-  border-radius: 50px;
+  border-radius: 0;
   width: fit-content;
   margin: 0 auto 2.5rem;
 }
@@ -122,7 +122,7 @@
   color: var(--text-light);
   font-weight: 600;
   font-size: 0.9rem;
-  border-radius: 50px;
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.25s;
   font-family: inherit;
@@ -154,7 +154,7 @@
 }
 .news-card {
   background: #fff;
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   border: 1px solid rgba(0,0,0,0.05);
@@ -192,7 +192,7 @@
 .news-badge {
   display: inline-block;
   padding: 0.25rem 0.7rem;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 1px;
